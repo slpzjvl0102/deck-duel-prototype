@@ -83,7 +83,8 @@ input { font-family: inherit; font-size: 16px; padding: 6px 8px; border: 2px sol
 .prep .top { display: flex; justify-content: space-between; align-items: center; }
 .prep .main { display: flex; gap: 8px; flex: 1; min-height: 0; }
 .prep .poolArea { flex: 3; display: flex; flex-direction: column; min-height: 0; }
-.prep .grid { display: flex; flex-wrap: wrap; gap: 14px 10px; overflow-y: auto; padding: 10px; align-content: flex-start; }
+/* 위쪽 여백: 마우스를 올려 떠오른 카드(-14px, 1.06배)와 비용 원이 스크롤 영역에 잘리지 않게 */
+.prep .grid { display: flex; flex-wrap: wrap; gap: 24px 12px; overflow-y: auto; padding: 26px 14px 14px; align-content: flex-start; }
 .prep .deckArea { flex: 1; min-width: 260px; display: flex; flex-direction: column; min-height: 0; }
 .prep .deckList { overflow-y: auto; flex: 1; }
 .deckRow { display: flex; justify-content: space-between; padding: 3px 6px; margin: 2px 0; background: #0003; cursor: pointer; font-size: 13px; }
