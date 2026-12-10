@@ -15,7 +15,7 @@ let draft: string[] = [];
 let draftMatch = '';
 let filterType = 'all';
 let filterCost = 'all';
-let modal: null | 'oppDeck' | 'discard' | 'exhaust' | 'myDeck' = null;
+let modal: null | 'oppDeck' | 'discard' | 'exhaust' | 'myDeck' | 'drawPile' = null;
 let picks: number[] = [];
 let toastMsg = '';
 let toastTimer = 0;
@@ -406,7 +406,7 @@ function renderBattle(v: MatchView) {
     </div>
     <div class="bottom">
       <div class="pileBox"><div class="energy">${v.phase === 'action' ? v.me.energy : '-'}</div>
-        <div class="pile">뽑을 더미 ${v.me.drawCount}</div></div>
+        <div class="pile" data-action="drawPile">뽑을 더미 ${v.me.drawCount}</div></div>
       <div class="hand" id="hand">${v.me.hand.map((c) => cardHtml(c.id, { uid: c.uid, cost: c.cost, playable: c.playable, bonus: c.bonus })).join('')}</div>
       <div class="pileBox">
         <button class="blue" data-action="endTurn" ${v.phase !== 'action' || v.me.turnDone || !!v.me.pending ? 'disabled' : ''}>${v.me.turnDone && v.phase === 'action' ? '상대 대기' : '턴 종료'}</button>
@@ -475,8 +475,8 @@ function renderModal(v: MatchView) {
     title = '내 덱';
     body = deckRows([...v.me.deck, ...v.me.fillerBasics]);
   } else {
-    const list: CardView[] = modal === 'discard' ? v.me.discard : v.me.exhaust;
-    title = modal === 'discard' ? '버린 더미' : '소멸 더미';
+    const list: CardView[] = modal === 'discard' ? v.me.discard : modal === 'drawPile' ? v.me.drawPile : v.me.exhaust;
+    title = modal === 'discard' ? '버린 더미' : modal === 'drawPile' ? '뽑을 더미 (이름순, 뽑는 순서 아님)' : '소멸 더미';
     body = `<div class="cards">${list.map((c) => cardHtml(c.id, { bonus: c.bonus })).join('') || '<p>비어 있음</p>'}</div>`;
   }
   return `<div class="overlay" data-action="closeModal"><div class="panel light modal" style="min-width:360px"><h3>${title}</h3>${body}
@@ -579,6 +579,7 @@ document.addEventListener('click', (e) => {
     case 'oppDeck':
     case 'discard':
     case 'exhaust':
+    case 'drawPile':
     case 'myDeck':
       modal = a;
       render();

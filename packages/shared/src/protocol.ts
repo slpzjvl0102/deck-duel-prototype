@@ -49,6 +49,8 @@ export interface MatchView {
     turnDone: boolean;
     hand: CardView[];
     drawCount: number;
+    /** 뽑을 더미 내용. 뽑는 순서가 드러나지 않게 정렬해서 보낸다 */
+    drawPile: CardView[];
     discard: CardView[];
     exhaust: CardView[];
     energy: number;
