@@ -1,0 +1,2734 @@
+{
+ "source": "sts1-ironclad-wins-asc10.jsonl",
+ "runs": 727,
+ "minSupport": 30,
+ "sMax": 1,
+ "poolCards": 68,
+ "missingInData": [],
+ "pairs": {
+  "Battle Trance|Demon Form": {
+   "s": 0.11,
+   "n": 82
+  },
+  "Battle Trance|Dropkick": {
+   "s": 0.045,
+   "n": 38
+  },
+  "Battle Trance|Flex": {
+   "s": 0.022,
+   "n": 81
+  },
+  "Battle Trance|Headbutt": {
+   "s": 0.059,
+   "n": 66
+  },
+  "Battle Trance|Pummel": {
+   "s": 0.042,
+   "n": 52
+  },
+  "Battle Trance|Whirlwind": {
+   "s": 0.116,
+   "n": 82
+  },
+  "Clothesline|Demon Form": {
+   "s": 0.33,
+   "n": 48
+  },
+  "Clothesline|Flame Barrier": {
+   "s": 0.38,
+   "n": 56
+  },
+  "Clothesline|Headbutt": {
+   "s": 0.262,
+   "n": 38
+  },
+  "Clothesline|Heavy Blade": {
+   "s": 0.213,
+   "n": 53
+  },
+  "Clothesline|Inflame": {
+   "s": 0.108,
+   "n": 52
+  },
+  "Clothesline|Metallicize": {
+   "s": 0.366,
+   "n": 50
+  },
+  "Clothesline|Shrug It Off": {
+   "s": 0.061,
+   "n": 89
+  },
+  "Clothesline|Sword Boomerang": {
+   "s": 0.055,
+   "n": 33
+  },
+  "Clothesline|Thunderclap": {
+   "s": 0.474,
+   "n": 42
+  },
+  "Clothesline|Whirlwind": {
+   "s": 0.02,
+   "n": 35
+  },
+  "Demon Form|Dropkick": {
+   "s": 0.2,
+   "n": 30
+  },
+  "Demon Form|Flame Barrier": {
+   "s": 0.015,
+   "n": 56
+  },
+  "Demon Form|Flex": {
+   "s": 0.146,
+   "n": 62
+  },
+  "Demon Form|Headbutt": {
+   "s": 0.089,
+   "n": 46
+  },
+  "Demon Form|Heavy Blade": {
+   "s": 0.297,
+   "n": 83
+  },
+  "Demon Form|Infernal Blade": {
+   "s": 0.314,
+   "n": 34
+  },
+  "Demon Form|Inflame": {
+   "s": 0.124,
+   "n": 76
+  },
+  "Demon Form|Limit Break": {
+   "s": 0.087,
+   "n": 65
+  },
+  "Demon Form|Metallicize": {
+   "s": 0.133,
+   "n": 57
+  },
+  "Demon Form|Pummel": {
+   "s": 0.266,
+   "n": 44
+  },
+  "Demon Form|Shrug It Off": {
+   "s": 0.037,
+   "n": 125
+  },
+  "Demon Form|Sword Boomerang": {
+   "s": 0.146,
+   "n": 52
+  },
+  "Demon Form|Thunderclap": {
+   "s": 0.361,
+   "n": 54
+  },
+  "Demon Form|Whirlwind": {
+   "s": 0.089,
+   "n": 54
+  },
+  "Dropkick|Flex": {
+   "s": 0.249,
+   "n": 34
+  },
+  "Dropkick|Heavy Blade": {
+   "s": 0.137,
+   "n": 35
+  },
+  "Dropkick|Inflame": {
+   "s": 0.234,
+   "n": 42
+  },
+  "Dropkick|Thunderclap": {
+   "s": 0.602,
+   "n": 34
+  },
+  "Flame Barrier|Heavy Blade": {
+   "s": 0.05,
+   "n": 72
+  },
+  "Flame Barrier|Infernal Blade": {
+   "s": 0.117,
+   "n": 31
+  },
+  "Flame Barrier|Metallicize": {
+   "s": 0.144,
+   "n": 64
+  },
+  "Flame Barrier|Pummel": {
+   "s": 0.091,
+   "n": 41
+  },
+  "Flame Barrier|Shrug It Off": {
+   "s": 0.121,
+   "n": 151
+  },
+  "Flame Barrier|Thunderclap": {
+   "s": 0.051,
+   "n": 44
+  },
+  "Flex|Headbutt": {
+   "s": 0.116,
+   "n": 51
+  },
+  "Flex|Heavy Blade": {
+   "s": 0.387,
+   "n": 98
+  },
+  "Flex|Infernal Blade": {
+   "s": 0.45,
+   "n": 42
+  },
+  "Flex|Inflame": {
+   "s": 0.26,
+   "n": 94
+  },
+  "Flex|Limit Break": {
+   "s": 0.422,
+   "n": 98
+  },
+  "Flex|Pummel": {
+   "s": 0.376,
+   "n": 53
+  },
+  "Flex|Sword Boomerang": {
+   "s": 0.308,
+   "n": 66
+  },
+  "Flex|Thunderclap": {
+   "s": 0.501,
+   "n": 67
+  },
+  "Flex|Whirlwind": {
+   "s": 0.151,
+   "n": 62
+  },
+  "Headbutt|Heavy Blade": {
+   "s": 0.263,
+   "n": 68
+  },
+  "Headbutt|Inflame": {
+   "s": 0.276,
+   "n": 75
+  },
+  "Headbutt|Limit Break": {
+   "s": 0.221,
+   "n": 63
+  },
+  "Headbutt|Metallicize": {
+   "s": 0.062,
+   "n": 45
+  },
+  "Headbutt|Pummel": {
+   "s": 0.311,
+   "n": 39
+  },
+  "Headbutt|Sword Boomerang": {
+   "s": 0.189,
+   "n": 46
+  },
+  "Headbutt|Thunderclap": {
+   "s": 0.47,
+   "n": 51
+  },
+  "Headbutt|Whirlwind": {
+   "s": 0.027,
+   "n": 43
+  },
+  "Heavy Blade|Infernal Blade": {
+   "s": 0.209,
+   "n": 38
+  },
+  "Heavy Blade|Inflame": {
+   "s": 0.312,
+   "n": 114
+  },
+  "Heavy Blade|Limit Break": {
+   "s": 0.5,
+   "n": 122
+  },
+  "Heavy Blade|Pummel": {
+   "s": 0.376,
+   "n": 61
+  },
+  "Heavy Blade|Sword Boomerang": {
+   "s": 0.444,
+   "n": 87
+  },
+  "Heavy Blade|Thunderclap": {
+   "s": 0.216,
+   "n": 58
+  },
+  "Heavy Blade|Whirlwind": {
+   "s": 0.058,
+   "n": 65
+  },
+  "Infernal Blade|Inflame": {
+   "s": 0.069,
+   "n": 36
+  },
+  "Infernal Blade|Limit Break": {
+   "s": 0.071,
+   "n": 32
+  },
+  "Infernal Blade|Metallicize": {
+   "s": 0.309,
+   "n": 34
+  },
+  "Infernal Blade|Shrug It Off": {
+   "s": 0.013,
+   "n": 61
+  },
+  "Inflame|Limit Break": {
+   "s": 0.329,
+   "n": 112
+  },
+  "Inflame|Pummel": {
+   "s": 0.131,
+   "n": 52
+  },
+  "Inflame|Shrug It Off": {
+   "s": 0.012,
+   "n": 165
+  },
+  "Inflame|Sword Boomerang": {
+   "s": 0.299,
+   "n": 82
+  },
+  "Inflame|Thunderclap": {
+   "s": 0.229,
+   "n": 64
+  },
+  "Inflame|Whirlwind": {
+   "s": 0.217,
+   "n": 83
+  },
+  "Limit Break|Pummel": {
+   "s": 0.325,
+   "n": 56
+  },
+  "Limit Break|Sword Boomerang": {
+   "s": 0.534,
+   "n": 92
+  },
+  "Limit Break|Thunderclap": {
+   "s": 0.25,
+   "n": 58
+  },
+  "Limit Break|Whirlwind": {
+   "s": 0.181,
+   "n": 71
+  },
+  "Metallicize|Pummel": {
+   "s": 0.032,
+   "n": 35
+  },
+  "Metallicize|Shrug It Off": {
+   "s": 0.131,
+   "n": 138
+  },
+  "Metallicize|Sword Boomerang": {
+   "s": 0.018,
+   "n": 46
+  },
+  "Metallicize|Thunderclap": {
+   "s": 0.217,
+   "n": 47
+  },
+  "Pummel|Sword Boomerang": {
+   "s": 0.453,
+   "n": 48
+  },
+  "Pummel|Thunderclap": {
+   "s": 0.16,
+   "n": 30
+  },
+  "Pummel|Whirlwind": {
+   "s": 0.071,
+   "n": 36
+  },
+  "Shrug It Off|Sword Boomerang": {
+   "s": 0.07,
+   "n": 117
+  },
+  "Sword Boomerang|Thunderclap": {
+   "s": 0.109,
+   "n": 38
+  },
+  "Sword Boomerang|Whirlwind": {
+   "s": 0.071,
+   "n": 48
+  },
+  "Flex|Offering": {
+   "s": 0.022,
+   "n": 85
+  },
+  "Flex|Spot Weakness": {
+   "s": 0.263,
+   "n": 77
+  },
+  "Heavy Blade|Spot Weakness": {
+   "s": 0.3,
+   "n": 92
+  },
+  "Impervious|Shrug It Off": {
+   "s": 0.114,
+   "n": 187
+  },
+  "Impervious|Whirlwind": {
+   "s": 0.024,
+   "n": 70
+  },
+  "Inflame|Spot Weakness": {
+   "s": 0.193,
+   "n": 90
+  },
+  "Limit Break|Spot Weakness": {
+   "s": 0.334,
+   "n": 92
+  },
+  "Offering|Shrug It Off": {
+   "s": 0.031,
+   "n": 193
+  },
+  "Offering|Spot Weakness": {
+   "s": 0.055,
+   "n": 90
+  },
+  "Spot Weakness|Sword Boomerang": {
+   "s": 0.343,
+   "n": 70
+  },
+  "Spot Weakness|Whirlwind": {
+   "s": 0.205,
+   "n": 67
+  },
+  "Battle Trance|Cleave": {
+   "s": 0.007,
+   "n": 58
+  },
+  "Battle Trance|Double Tap": {
+   "s": 0.169,
+   "n": 65
+  },
+  "Battle Trance|Seeing Red": {
+   "s": 0.162,
+   "n": 75
+  },
+  "Cleave|Double Tap": {
+   "s": 0.185,
+   "n": 35
+  },
+  "Cleave|Headbutt": {
+   "s": 0.455,
+   "n": 52
+  },
+  "Cleave|Inflame": {
+   "s": 0.393,
+   "n": 78
+  },
+  "Cleave|Limit Break": {
+   "s": 0.233,
+   "n": 59
+  },
+  "Cleave|Offering": {
+   "s": 0.041,
+   "n": 63
+  },
+  "Cleave|Pummel": {
+   "s": 0.191,
+   "n": 32
+  },
+  "Cleave|Seeing Red": {
+   "s": 0.143,
+   "n": 39
+  },
+  "Cleave|Shrug It Off": {
+   "s": 0.067,
+   "n": 101
+  },
+  "Cleave|Sword Boomerang": {
+   "s": 0.426,
+   "n": 54
+  },
+  "Double Tap|Headbutt": {
+   "s": 0.107,
+   "n": 35
+  },
+  "Double Tap|Inflame": {
+   "s": 0.091,
+   "n": 55
+  },
+  "Double Tap|Offering": {
+   "s": 0.105,
+   "n": 64
+  },
+  "Double Tap|Seeing Red": {
+   "s": 0.165,
+   "n": 38
+  },
+  "Dropkick|Offering": {
+   "s": 0.271,
+   "n": 50
+  },
+  "Headbutt|Offering": {
+   "s": 0.069,
+   "n": 70
+  },
+  "Inflame|Seeing Red": {
+   "s": 0.093,
+   "n": 64
+  },
+  "Limit Break|Seeing Red": {
+   "s": 0.165,
+   "n": 61
+  },
+  "Offering|Seeing Red": {
+   "s": 0.14,
+   "n": 77
+  },
+  "Pummel|Seeing Red": {
+   "s": 0.15,
+   "n": 34
+  },
+  "Seeing Red|Shrug It Off": {
+   "s": 0.05,
+   "n": 110
+  },
+  "Double Tap|Heavy Blade": {
+   "s": 0.23,
+   "n": 58
+  },
+  "Double Tap|Whirlwind": {
+   "s": 0.22,
+   "n": 46
+  },
+  "Dual Wield|Flame Barrier": {
+   "s": 0.362,
+   "n": 40
+  },
+  "Dual Wield|Heavy Blade": {
+   "s": 0.274,
+   "n": 41
+  },
+  "Dual Wield|Shrug It Off": {
+   "s": 0.05,
+   "n": 64
+  },
+  "Flame Barrier|Impervious": {
+   "s": 0.165,
+   "n": 90
+  },
+  "Impervious|Intimidate": {
+   "s": 0.1,
+   "n": 34
+  },
+  "Impervious|Metallicize": {
+   "s": 0.121,
+   "n": 78
+  },
+  "Inflame|Intimidate": {
+   "s": 0.094,
+   "n": 33
+  },
+  "Intimidate|Limit Break": {
+   "s": 0.118,
+   "n": 30
+  },
+  "Cleave|Clothesline": {
+   "s": 0.313,
+   "n": 37
+  },
+  "Cleave|Flex": {
+   "s": 0.373,
+   "n": 61
+  },
+  "Cleave|Heavy Blade": {
+   "s": 0.28,
+   "n": 64
+  },
+  "Cleave|Thunderclap": {
+   "s": 0.566,
+   "n": 52
+  },
+  "Cleave|Uppercut": {
+   "s": 0.229,
+   "n": 42
+  },
+  "Clothesline|Impervious": {
+   "s": 0.141,
+   "n": 55
+  },
+  "Clothesline|Pommel Strike": {
+   "s": 0.142,
+   "n": 54
+  },
+  "Clothesline|Uppercut": {
+   "s": 0.374,
+   "n": 43
+  },
+  "Flex|Pommel Strike": {
+   "s": 0.107,
+   "n": 81
+  },
+  "Flex|Rage": {
+   "s": 0.466,
+   "n": 40
+  },
+  "Headbutt|Pommel Strike": {
+   "s": 0.217,
+   "n": 71
+  },
+  "Headbutt|Rage": {
+   "s": 0.453,
+   "n": 31
+  },
+  "Headbutt|Uppercut": {
+   "s": 0.242,
+   "n": 46
+  },
+  "Heavy Blade|Pommel Strike": {
+   "s": 0.157,
+   "n": 98
+  },
+  "Heavy Blade|Uppercut": {
+   "s": 0.221,
+   "n": 66
+  },
+  "Impervious|Thunderclap": {
+   "s": 0.054,
+   "n": 55
+  },
+  "Impervious|Uppercut": {
+   "s": 0.113,
+   "n": 66
+  },
+  "Inflame|Pommel Strike": {
+   "s": 0.009,
+   "n": 92
+  },
+  "Inflame|Rampage": {
+   "s": 0.304,
+   "n": 34
+  },
+  "Inflame|Uppercut": {
+   "s": 0.166,
+   "n": 68
+  },
+  "Pommel Strike|Rage": {
+   "s": 0.211,
+   "n": 39
+  },
+  "Pommel Strike|Shrug It Off": {
+   "s": 0.038,
+   "n": 170
+  },
+  "Pommel Strike|Thunderclap": {
+   "s": 0.225,
+   "n": 64
+  },
+  "Pommel Strike|Uppercut": {
+   "s": 0.286,
+   "n": 77
+  },
+  "Rage|Thunderclap": {
+   "s": 0.564,
+   "n": 31
+  },
+  "Rampage|Shrug It Off": {
+   "s": 0.021,
+   "n": 46
+  },
+  "Shrug It Off|Uppercut": {
+   "s": 0.08,
+   "n": 112
+  },
+  "Thunderclap|Uppercut": {
+   "s": 0.214,
+   "n": 40
+  },
+  "Uppercut|Whirlwind": {
+   "s": 0.185,
+   "n": 51
+  },
+  "Double Tap|Twin Strike": {
+   "s": 0.329,
+   "n": 41
+  },
+  "Inflame|Twin Strike": {
+   "s": 0.242,
+   "n": 68
+  },
+  "Limit Break|Twin Strike": {
+   "s": 0.131,
+   "n": 54
+  },
+  "Evolve|Feel No Pain": {
+   "s": 0.337,
+   "n": 83
+  },
+  "Evolve|Juggernaut": {
+   "s": 0.318,
+   "n": 36
+  },
+  "Evolve|Shrug It Off": {
+   "s": 0.134,
+   "n": 129
+  },
+  "Feel No Pain|Juggernaut": {
+   "s": 0.091,
+   "n": 39
+  },
+  "Feel No Pain|Metallicize": {
+   "s": 0.037,
+   "n": 66
+  },
+  "Feel No Pain|Shrug It Off": {
+   "s": 0.06,
+   "n": 163
+  },
+  "Iron Wave|Juggernaut": {
+   "s": 0.701,
+   "n": 35
+  },
+  "Iron Wave|Metallicize": {
+   "s": 0.28,
+   "n": 41
+  },
+  "Iron Wave|Shrug It Off": {
+   "s": 0.029,
+   "n": 77
+  },
+  "Iron Wave|Thunderclap": {
+   "s": 0.486,
+   "n": 38
+  },
+  "Juggernaut|Metallicize": {
+   "s": 0.535,
+   "n": 48
+  },
+  "Juggernaut|Shrug It Off": {
+   "s": 0.139,
+   "n": 78
+  },
+  "Reckless Charge|Shrug It Off": {
+   "s": 0.05,
+   "n": 32
+  },
+  "Body Slam|Corruption": {
+   "s": 0.092,
+   "n": 49
+  },
+  "Body Slam|Disarm": {
+   "s": 0.079,
+   "n": 75
+  },
+  "Body Slam|Evolve": {
+   "s": 0.32,
+   "n": 85
+  },
+  "Body Slam|Exhume": {
+   "s": 0.278,
+   "n": 49
+  },
+  "Body Slam|Feel No Pain": {
+   "s": 0.375,
+   "n": 122
+  },
+  "Body Slam|Impervious": {
+   "s": 0.206,
+   "n": 112
+  },
+  "Body Slam|Metallicize": {
+   "s": 0.189,
+   "n": 80
+  },
+  "Corruption|Disarm": {
+   "s": 0.525,
+   "n": 60
+  },
+  "Corruption|Evolve": {
+   "s": 0.131,
+   "n": 36
+  },
+  "Corruption|Exhume": {
+   "s": 0.553,
+   "n": 33
+  },
+  "Corruption|Feel No Pain": {
+   "s": 0.635,
+   "n": 81
+  },
+  "Corruption|Impervious": {
+   "s": 0.146,
+   "n": 54
+  },
+  "Corruption|Metallicize": {
+   "s": 0.114,
+   "n": 38
+  },
+  "Corruption|Pommel Strike": {
+   "s": 0.047,
+   "n": 48
+  },
+  "Corruption|Spot Weakness": {
+   "s": 0.232,
+   "n": 47
+  },
+  "Corruption|Uppercut": {
+   "s": 0.397,
+   "n": 43
+  },
+  "Disarm|Evolve": {
+   "s": 0.169,
+   "n": 58
+  },
+  "Disarm|Exhume": {
+   "s": 0.307,
+   "n": 40
+  },
+  "Disarm|Feel No Pain": {
+   "s": 0.345,
+   "n": 94
+  },
+  "Disarm|Headbutt": {
+   "s": 0.16,
+   "n": 52
+  },
+  "Disarm|Impervious": {
+   "s": 0.137,
+   "n": 83
+  },
+  "Disarm|Metallicize": {
+   "s": 0.099,
+   "n": 58
+  },
+  "Disarm|Pommel Strike": {
+   "s": 0.014,
+   "n": 72
+  },
+  "Disarm|Spot Weakness": {
+   "s": 0.178,
+   "n": 69
+  },
+  "Disarm|Uppercut": {
+   "s": 0.291,
+   "n": 60
+  },
+  "Evolve|Exhume": {
+   "s": 0.136,
+   "n": 30
+  },
+  "Evolve|Impervious": {
+   "s": 0.098,
+   "n": 71
+  },
+  "Evolve|Whirlwind": {
+   "s": 0.077,
+   "n": 50
+  },
+  "Exhume|Feel No Pain": {
+   "s": 0.505,
+   "n": 59
+  },
+  "Exhume|Impervious": {
+   "s": 0.058,
+   "n": 41
+  },
+  "Exhume|Inflame": {
+   "s": 0.081,
+   "n": 41
+  },
+  "Exhume|Pommel Strike": {
+   "s": 0.101,
+   "n": 42
+  },
+  "Feel No Pain|Impervious": {
+   "s": 0.182,
+   "n": 105
+  },
+  "Feel No Pain|Uppercut": {
+   "s": 0.101,
+   "n": 60
+  },
+  "Headbutt|Spot Weakness": {
+   "s": 0.288,
+   "n": 62
+  },
+  "Metallicize|Uppercut": {
+   "s": 0.194,
+   "n": 52
+  },
+  "Pommel Strike|Spot Weakness": {
+   "s": 0.058,
+   "n": 79
+  },
+  "Spot Weakness|Uppercut": {
+   "s": 0.242,
+   "n": 60
+  },
+  "Battle Trance|Pommel Strike": {
+   "s": 0.061,
+   "n": 106
+  },
+  "Battle Trance|Second Wind": {
+   "s": 0.145,
+   "n": 80
+  },
+  "Battle Trance|Spot Weakness": {
+   "s": 0.046,
+   "n": 85
+  },
+  "Carnage|Metallicize": {
+   "s": 0.008,
+   "n": 31
+  },
+  "Carnage|Pommel Strike": {
+   "s": 0.011,
+   "n": 42
+  },
+  "Carnage|Spot Weakness": {
+   "s": 0.006,
+   "n": 34
+  },
+  "Carnage|Uppercut": {
+   "s": 0.422,
+   "n": 40
+  },
+  "Limit Break|Uppercut": {
+   "s": 0.017,
+   "n": 52
+  },
+  "Pommel Strike|Pummel": {
+   "s": 0.254,
+   "n": 59
+  },
+  "Pommel Strike|Sword Boomerang": {
+   "s": 0.123,
+   "n": 69
+  },
+  "Pummel|Spot Weakness": {
+   "s": 0.253,
+   "n": 48
+  },
+  "Pummel|Uppercut": {
+   "s": 0.037,
+   "n": 30
+  },
+  "Second Wind|Shrug It Off": {
+   "s": 0.12,
+   "n": 128
+  },
+  "Sword Boomerang|Uppercut": {
+   "s": 0.219,
+   "n": 48
+  },
+  "Battle Trance|Fiend Fire": {
+   "s": 0.201,
+   "n": 60
+  },
+  "Battle Trance|True Grit": {
+   "s": 0.122,
+   "n": 107
+  },
+  "Battle Trance|Warcry": {
+   "s": 0.09,
+   "n": 63
+  },
+  "Body Slam|Fiend Fire": {
+   "s": 0.167,
+   "n": 52
+  },
+  "Body Slam|Iron Wave": {
+   "s": 0.095,
+   "n": 45
+  },
+  "Body Slam|Offering": {
+   "s": 0.143,
+   "n": 118
+  },
+  "Body Slam|Shrug It Off": {
+   "s": 0.108,
+   "n": 178
+  },
+  "Body Slam|True Grit": {
+   "s": 0.294,
+   "n": 114
+  },
+  "Body Slam|Warcry": {
+   "s": 0.23,
+   "n": 65
+  },
+  "Cleave|Iron Wave": {
+   "s": 0.552,
+   "n": 42
+  },
+  "Cleave|Spot Weakness": {
+   "s": 0.088,
+   "n": 47
+  },
+  "Double Tap|Spot Weakness": {
+   "s": 0.218,
+   "n": 51
+  },
+  "Fiend Fire|Offering": {
+   "s": 0.135,
+   "n": 59
+  },
+  "Fiend Fire|Shrug It Off": {
+   "s": 0.054,
+   "n": 85
+  },
+  "Fiend Fire|True Grit": {
+   "s": 0.402,
+   "n": 64
+  },
+  "Fiend Fire|Warcry": {
+   "s": 0.207,
+   "n": 32
+  },
+  "Headbutt|Iron Wave": {
+   "s": 0.263,
+   "n": 34
+  },
+  "Headbutt|Warcry": {
+   "s": 0.114,
+   "n": 37
+  },
+  "Iron Wave|Spot Weakness": {
+   "s": 0.135,
+   "n": 39
+  },
+  "Iron Wave|True Grit": {
+   "s": 0.124,
+   "n": 45
+  },
+  "Offering|Warcry": {
+   "s": 0.009,
+   "n": 61
+  },
+  "Shrug It Off|True Grit": {
+   "s": 0.136,
+   "n": 178
+  },
+  "True Grit|Warcry": {
+   "s": 0.303,
+   "n": 68
+  },
+  "Double Tap|Flex": {
+   "s": 0.437,
+   "n": 62
+  },
+  "Double Tap|Pommel Strike": {
+   "s": 0.223,
+   "n": 63
+  },
+  "Double Tap|Uppercut": {
+   "s": 0.203,
+   "n": 39
+  },
+  "Dropkick|Pommel Strike": {
+   "s": 0.364,
+   "n": 48
+  },
+  "Dropkick|Spot Weakness": {
+   "s": 0.1,
+   "n": 30
+  },
+  "Dropkick|True Grit": {
+   "s": 0.258,
+   "n": 41
+  },
+  "Dropkick|Uppercut": {
+   "s": 0.535,
+   "n": 36
+  },
+  "Feel No Pain|Fiend Fire": {
+   "s": 0.504,
+   "n": 70
+  },
+  "Feel No Pain|Offering": {
+   "s": 0.132,
+   "n": 112
+  },
+  "Feel No Pain|Second Wind": {
+   "s": 0.508,
+   "n": 99
+  },
+  "Feel No Pain|True Grit": {
+   "s": 0.443,
+   "n": 127
+  },
+  "Fiend Fire|Second Wind": {
+   "s": 0.509,
+   "n": 52
+  },
+  "Flex|Twin Strike": {
+   "s": 0.392,
+   "n": 63
+  },
+  "Heavy Blade|Twin Strike": {
+   "s": 0.235,
+   "n": 62
+  },
+  "Metallicize|Offering": {
+   "s": 0.032,
+   "n": 80
+  },
+  "Metallicize|True Grit": {
+   "s": 0.098,
+   "n": 71
+  },
+  "Offering|Pommel Strike": {
+   "s": 0.003,
+   "n": 105
+  },
+  "Offering|Second Wind": {
+   "s": 0.214,
+   "n": 90
+  },
+  "Pommel Strike|Twin Strike": {
+   "s": 0.267,
+   "n": 70
+  },
+  "Second Wind|True Grit": {
+   "s": 0.231,
+   "n": 76
+  },
+  "Spot Weakness|Twin Strike": {
+   "s": 0.232,
+   "n": 55
+  },
+  "Sword Boomerang|Twin Strike": {
+   "s": 0.231,
+   "n": 45
+  },
+  "True Grit|Uppercut": {
+   "s": 0.071,
+   "n": 59
+  },
+  "Twin Strike|Uppercut": {
+   "s": 0.141,
+   "n": 39
+  },
+  "Corruption|Offering": {
+   "s": 0.012,
+   "n": 53
+  },
+  "Corruption|Shrug It Off": {
+   "s": 0.15,
+   "n": 95
+  },
+  "Double Tap|Thunderclap": {
+   "s": 0.274,
+   "n": 37
+  },
+  "Evolve|Fire Breathing": {
+   "s": 0.722,
+   "n": 60
+  },
+  "Evolve|Offering": {
+   "s": 0.163,
+   "n": 85
+  },
+  "Evolve|Wild Strike": {
+   "s": 0.626,
+   "n": 38
+  },
+  "Feel No Pain|Fire Breathing": {
+   "s": 0.15,
+   "n": 46
+  },
+  "Fire Breathing|Offering": {
+   "s": 0.074,
+   "n": 52
+  },
+  "Fire Breathing|Shrug It Off": {
+   "s": 0.142,
+   "n": 87
+  },
+  "Fire Breathing|Wild Strike": {
+   "s": 0.857,
+   "n": 32
+  },
+  "Inflame|Wild Strike": {
+   "s": 0.087,
+   "n": 32
+  },
+  "Offering|Wild Strike": {
+   "s": 0.009,
+   "n": 34
+  },
+  "Shrug It Off|Wild Strike": {
+   "s": 0.08,
+   "n": 57
+  },
+  "Demon Form|Immolate": {
+   "s": 0.158,
+   "n": 45
+  },
+  "Demon Form|Pommel Strike": {
+   "s": 0.093,
+   "n": 74
+  },
+  "Immolate|Pommel Strike": {
+   "s": 0.123,
+   "n": 59
+  },
+  "Immolate|Seeing Red": {
+   "s": 0.343,
+   "n": 47
+  },
+  "Immolate|Shrug It Off": {
+   "s": 0.109,
+   "n": 104
+  },
+  "Pommel Strike|Seeing Red": {
+   "s": 0.073,
+   "n": 63
+  },
+  "Battle Trance|Corruption": {
+   "s": 0.003,
+   "n": 50
+  },
+  "Battle Trance|Entrench": {
+   "s": 0.043,
+   "n": 69
+  },
+  "Battle Trance|Immolate": {
+   "s": 0.003,
+   "n": 57
+  },
+  "Battle Trance|Rage": {
+   "s": 0.176,
+   "n": 41
+  },
+  "Battle Trance|Sentinel": {
+   "s": 0.089,
+   "n": 41
+  },
+  "Corruption|Entrench": {
+   "s": 0.251,
+   "n": 39
+  },
+  "Corruption|Flame Barrier": {
+   "s": 0.455,
+   "n": 59
+  },
+  "Corruption|Immolate": {
+   "s": 0.173,
+   "n": 31
+  },
+  "Corruption|Second Wind": {
+   "s": 0.097,
+   "n": 35
+  },
+  "Corruption|Seeing Red": {
+   "s": 0.234,
+   "n": 37
+  },
+  "Corruption|Sentinel": {
+   "s": 0.916,
+   "n": 43
+  },
+  "Entrench|Fire Breathing": {
+   "s": 0.194,
+   "n": 34
+  },
+  "Entrench|Flame Barrier": {
+   "s": 0.239,
+   "n": 63
+  },
+  "Entrench|Offering": {
+   "s": 0.104,
+   "n": 77
+  },
+  "Entrench|Second Wind": {
+   "s": 0.371,
+   "n": 61
+  },
+  "Entrench|Shrug It Off": {
+   "s": 0.085,
+   "n": 118
+  },
+  "Fire Breathing|Flame Barrier": {
+   "s": 0.041,
+   "n": 36
+  },
+  "Fire Breathing|Immolate": {
+   "s": 0.346,
+   "n": 34
+  },
+  "Fire Breathing|Second Wind": {
+   "s": 0.26,
+   "n": 38
+  },
+  "Flame Barrier|Immolate": {
+   "s": 0.097,
+   "n": 47
+  },
+  "Flame Barrier|Seeing Red": {
+   "s": 0.023,
+   "n": 49
+  },
+  "Flame Barrier|Sentinel": {
+   "s": 0.189,
+   "n": 34
+  },
+  "Flame Barrier|Spot Weakness": {
+   "s": 0.234,
+   "n": 77
+  },
+  "Flex|Immolate": {
+   "s": 0.167,
+   "n": 49
+  },
+  "Flex|Seeing Red": {
+   "s": 0.334,
+   "n": 65
+  },
+  "Immolate|Second Wind": {
+   "s": 0.195,
+   "n": 44
+  },
+  "Infernal Blade|Offering": {
+   "s": 0.062,
+   "n": 41
+  },
+  "Infernal Blade|Pommel Strike": {
+   "s": 0.146,
+   "n": 39
+  },
+  "Infernal Blade|Seeing Red": {
+   "s": 0.54,
+   "n": 37
+  },
+  "Infernal Blade|Spot Weakness": {
+   "s": 0.122,
+   "n": 31
+  },
+  "Offering|Rage": {
+   "s": 0.151,
+   "n": 42
+  },
+  "Offering|Sentinel": {
+   "s": 0.177,
+   "n": 47
+  },
+  "Pommel Strike|Sentinel": {
+   "s": 0.099,
+   "n": 38
+  },
+  "Second Wind|Seeing Red": {
+   "s": 0.167,
+   "n": 48
+  },
+  "Second Wind|Sentinel": {
+   "s": 0.633,
+   "n": 45
+  },
+  "Second Wind|Whirlwind": {
+   "s": 0.031,
+   "n": 48
+  },
+  "Seeing Red|Sentinel": {
+   "s": 0.374,
+   "n": 32
+  },
+  "Seeing Red|Spot Weakness": {
+   "s": 0.007,
+   "n": 48
+  },
+  "Sentinel|Shrug It Off": {
+   "s": 0.157,
+   "n": 72
+  },
+  "Sentinel|Spot Weakness": {
+   "s": 0.278,
+   "n": 37
+  },
+  "Clothesline|Double Tap": {
+   "s": 0.151,
+   "n": 30
+  },
+  "Clothesline|Spot Weakness": {
+   "s": 0.188,
+   "n": 46
+  },
+  "Headbutt|Perfected Strike": {
+   "s": 0.591,
+   "n": 30
+  },
+  "Heavy Blade|Perfected Strike": {
+   "s": 0.242,
+   "n": 31
+  },
+  "Inflame|Perfected Strike": {
+   "s": 0.156,
+   "n": 31
+  },
+  "Corruption|Demon Form": {
+   "s": 0.037,
+   "n": 35
+  },
+  "Corruption|Shockwave": {
+   "s": 0.351,
+   "n": 65
+  },
+  "Demon Form|Disarm": {
+   "s": 0.051,
+   "n": 55
+  },
+  "Demon Form|Shockwave": {
+   "s": 0.12,
+   "n": 76
+  },
+  "Demon Form|Spot Weakness": {
+   "s": 0.055,
+   "n": 58
+  },
+  "Demon Form|Twin Strike": {
+   "s": 0.153,
+   "n": 46
+  },
+  "Demon Form|Uppercut": {
+   "s": 0.342,
+   "n": 60
+  },
+  "Disarm|Fire Breathing": {
+   "s": 0.038,
+   "n": 34
+  },
+  "Disarm|Flame Barrier": {
+   "s": 0.321,
+   "n": 80
+  },
+  "Disarm|Shockwave": {
+   "s": 0.168,
+   "n": 84
+  },
+  "Disarm|Shrug It Off": {
+   "s": 0.055,
+   "n": 134
+  },
+  "Flame Barrier|Shockwave": {
+   "s": 0.195,
+   "n": 91
+  },
+  "Flame Barrier|Twin Strike": {
+   "s": 0.026,
+   "n": 45
+  },
+  "Flame Barrier|Uppercut": {
+   "s": 0.204,
+   "n": 58
+  },
+  "Headbutt|Shockwave": {
+   "s": 0.159,
+   "n": 67
+  },
+  "Headbutt|Twin Strike": {
+   "s": 0.441,
+   "n": 52
+  },
+  "Pommel Strike|Shockwave": {
+   "s": 0.068,
+   "n": 98
+  },
+  "Shockwave|Shrug It Off": {
+   "s": 0.027,
+   "n": 168
+  },
+  "Shockwave|Spot Weakness": {
+   "s": 0.096,
+   "n": 82
+  },
+  "Shockwave|Twin Strike": {
+   "s": 0.044,
+   "n": 56
+  },
+  "Shockwave|Uppercut": {
+   "s": 0.176,
+   "n": 69
+  },
+  "Anger|Flex": {
+   "s": 0.573,
+   "n": 36
+  },
+  "Anger|Inflame": {
+   "s": 0.29,
+   "n": 34
+  },
+  "Bludgeon|Clothesline": {
+   "s": 0.826,
+   "n": 34
+  },
+  "Bludgeon|Flame Barrier": {
+   "s": 0.264,
+   "n": 31
+  },
+  "Bludgeon|Impervious": {
+   "s": 0.011,
+   "n": 30
+  },
+  "Bludgeon|Inflame": {
+   "s": 0.067,
+   "n": 31
+  },
+  "Bludgeon|True Grit": {
+   "s": 0.115,
+   "n": 31
+  },
+  "Body Slam|Flame Barrier": {
+   "s": 0.102,
+   "n": 81
+  },
+  "Body Slam|Seeing Red": {
+   "s": 0.064,
+   "n": 61
+  },
+  "Carnage|Cleave": {
+   "s": 0.319,
+   "n": 33
+  },
+  "Carnage|Disarm": {
+   "s": 0.166,
+   "n": 38
+  },
+  "Carnage|Flame Barrier": {
+   "s": 0.086,
+   "n": 37
+  },
+  "Carnage|Impervious": {
+   "s": 0.083,
+   "n": 46
+  },
+  "Carnage|Inflame": {
+   "s": 0.062,
+   "n": 44
+  },
+  "Carnage|True Grit": {
+   "s": 0.014,
+   "n": 40
+  },
+  "Clash|Flex": {
+   "s": 0.775,
+   "n": 30
+  },
+  "Cleave|Flame Barrier": {
+   "s": 0.04,
+   "n": 45
+  },
+  "Clothesline|Disarm": {
+   "s": 0.34,
+   "n": 51
+  },
+  "Clothesline|Iron Wave": {
+   "s": 0.432,
+   "n": 33
+  },
+  "Disarm|Dropkick": {
+   "s": 0.213,
+   "n": 32
+  },
+  "Disarm|Iron Wave": {
+   "s": 0.103,
+   "n": 36
+  },
+  "Disarm|Seeing Red": {
+   "s": 0.035,
+   "n": 47
+  },
+  "Disarm|True Grit": {
+   "s": 0.3,
+   "n": 91
+  },
+  "Flame Barrier|Iron Wave": {
+   "s": 0.155,
+   "n": 40
+  },
+  "Flame Barrier|True Grit": {
+   "s": 0.053,
+   "n": 75
+  },
+  "Flex|Iron Wave": {
+   "s": 0.184,
+   "n": 40
+  },
+  "Impervious|True Grit": {
+   "s": 0.169,
+   "n": 105
+  },
+  "Inflame|Iron Wave": {
+   "s": 0.14,
+   "n": 48
+  },
+  "Iron Wave|Uppercut": {
+   "s": 0.126,
+   "n": 30
+  },
+  "Seeing Red|True Grit": {
+   "s": 0.141,
+   "n": 64
+  },
+  "Seeing Red|Uppercut": {
+   "s": 0,
+   "n": 37
+  },
+  "Battle Trance|Burning Pact": {
+   "s": 0.143,
+   "n": 70
+  },
+  "Battle Trance|Disarm": {
+   "s": 0.13,
+   "n": 88
+  },
+  "Battle Trance|Dual Wield": {
+   "s": 0.17,
+   "n": 44
+  },
+  "Battle Trance|Evolve": {
+   "s": 0.059,
+   "n": 73
+  },
+  "Battle Trance|Feel No Pain": {
+   "s": 0.171,
+   "n": 111
+  },
+  "Brutality|Shrug It Off": {
+   "s": 0.05,
+   "n": 30
+  },
+  "Burning Pact|Corruption": {
+   "s": 0.386,
+   "n": 41
+  },
+  "Burning Pact|Disarm": {
+   "s": 0.277,
+   "n": 57
+  },
+  "Burning Pact|Evolve": {
+   "s": 0.302,
+   "n": 52
+  },
+  "Burning Pact|Feel No Pain": {
+   "s": 0.555,
+   "n": 91
+  },
+  "Burning Pact|Flame Barrier": {
+   "s": 0.258,
+   "n": 59
+  },
+  "Burning Pact|Offering": {
+   "s": 0.108,
+   "n": 71
+  },
+  "Burning Pact|Shrug It Off": {
+   "s": 0.034,
+   "n": 103
+  },
+  "Burning Pact|Sword Boomerang": {
+   "s": 0.023,
+   "n": 38
+  },
+  "Cleave|Twin Strike": {
+   "s": 0.305,
+   "n": 42
+  },
+  "Disarm|Thunderclap": {
+   "s": 0.127,
+   "n": 45
+  },
+  "Dual Wield|Feel No Pain": {
+   "s": 0.147,
+   "n": 37
+  },
+  "Feel No Pain|Flame Barrier": {
+   "s": 0.167,
+   "n": 83
+  },
+  "Pummel|Twin Strike": {
+   "s": 0.323,
+   "n": 37
+  },
+  "Thunderclap|Twin Strike": {
+   "s": 0.473,
+   "n": 48
+  },
+  "Body Slam|Dark Embrace": {
+   "s": 0.489,
+   "n": 95
+  },
+  "Body Slam|Power Through": {
+   "s": 0.441,
+   "n": 118
+  },
+  "Dark Embrace|Feel No Pain": {
+   "s": 0.677,
+   "n": 110
+  },
+  "Dark Embrace|Power Through": {
+   "s": 0.519,
+   "n": 85
+  },
+  "Dark Embrace|Pummel": {
+   "s": 0.071,
+   "n": 32
+  },
+  "Dark Embrace|Shrug It Off": {
+   "s": 0.05,
+   "n": 112
+  },
+  "Dark Embrace|True Grit": {
+   "s": 0.37,
+   "n": 82
+  },
+  "Feel No Pain|Power Through": {
+   "s": 0.42,
+   "n": 111
+  },
+  "Power Through|Shrug It Off": {
+   "s": 0.084,
+   "n": 151
+  },
+  "Power Through|True Grit": {
+   "s": 0.231,
+   "n": 93
+  },
+  "Body Slam|Fire Breathing": {
+   "s": 0.391,
+   "n": 61
+  },
+  "Body Slam|Ghostly Armor": {
+   "s": 0.046,
+   "n": 49
+  },
+  "Body Slam|Havoc": {
+   "s": 0.419,
+   "n": 39
+  },
+  "Body Slam|Sentinel": {
+   "s": 0.377,
+   "n": 49
+  },
+  "Corruption|Fiend Fire": {
+   "s": 0.44,
+   "n": 35
+  },
+  "Corruption|Ghostly Armor": {
+   "s": 0.435,
+   "n": 37
+  },
+  "Corruption|True Grit": {
+   "s": 0.322,
+   "n": 60
+  },
+  "Feel No Pain|Ghostly Armor": {
+   "s": 0.146,
+   "n": 52
+  },
+  "Feel No Pain|Havoc": {
+   "s": 0.557,
+   "n": 43
+  },
+  "Feel No Pain|Sentinel": {
+   "s": 0.437,
+   "n": 50
+  },
+  "Fiend Fire|Whirlwind": {
+   "s": 0.029,
+   "n": 34
+  },
+  "Fire Breathing|True Grit": {
+   "s": 0.093,
+   "n": 44
+  },
+  "Ghostly Armor|Shrug It Off": {
+   "s": 0.115,
+   "n": 96
+  },
+  "Ghostly Armor|True Grit": {
+   "s": 0.208,
+   "n": 56
+  },
+  "Havoc|Shrug It Off": {
+   "s": 0.14,
+   "n": 54
+  },
+  "Havoc|True Grit": {
+   "s": 0.655,
+   "n": 48
+  },
+  "Sentinel|True Grit": {
+   "s": 0.342,
+   "n": 46
+  },
+  "Anger|Pommel Strike": {
+   "s": 0.16,
+   "n": 30
+  },
+  "Corruption|Dark Embrace": {
+   "s": 0.666,
+   "n": 58
+  },
+  "Dark Embrace|Fiend Fire": {
+   "s": 0.664,
+   "n": 57
+  },
+  "Dark Embrace|Flame Barrier": {
+   "s": 0.005,
+   "n": 49
+  },
+  "Dark Embrace|Second Wind": {
+   "s": 0.608,
+   "n": 76
+  },
+  "Dark Embrace|Seeing Red": {
+   "s": 0.097,
+   "n": 42
+  },
+  "Dark Embrace|Sentinel": {
+   "s": 0.528,
+   "n": 38
+  },
+  "Dual Wield|Flex": {
+   "s": 0.103,
+   "n": 30
+  },
+  "Dual Wield|Spot Weakness": {
+   "s": 0.233,
+   "n": 35
+  },
+  "Feel No Pain|Seeing Red": {
+   "s": 0.168,
+   "n": 65
+  },
+  "Flex|Intimidate": {
+   "s": 0.487,
+   "n": 39
+  },
+  "Intimidate|Pommel Strike": {
+   "s": 0.177,
+   "n": 36
+  },
+  "Intimidate|Seeing Red": {
+   "s": 0.567,
+   "n": 34
+  },
+  "Limit Break|Sentinel": {
+   "s": 0.051,
+   "n": 32
+  },
+  "Seeing Red|Thunderclap": {
+   "s": 0.069,
+   "n": 35
+  },
+  "Spot Weakness|Thunderclap": {
+   "s": 0.204,
+   "n": 51
+  },
+  "Body Slam|Dual Wield": {
+   "s": 0.106,
+   "n": 37
+  },
+  "Body Slam|Entrench": {
+   "s": 0.697,
+   "n": 119
+  },
+  "Body Slam|Juggernaut": {
+   "s": 0.514,
+   "n": 62
+  },
+  "Carnage|Shockwave": {
+   "s": 0.186,
+   "n": 50
+  },
+  "Dual Wield|Shockwave": {
+   "s": 0.209,
+   "n": 42
+  },
+  "Entrench|Impervious": {
+   "s": 0.206,
+   "n": 76
+  },
+  "Entrench|Juggernaut": {
+   "s": 0.625,
+   "n": 47
+  },
+  "Entrench|Metallicize": {
+   "s": 0.107,
+   "n": 50
+  },
+  "Entrench|Shockwave": {
+   "s": 0.053,
+   "n": 64
+  },
+  "Impervious|Juggernaut": {
+   "s": 0.256,
+   "n": 50
+  },
+  "Impervious|Shockwave": {
+   "s": 0.173,
+   "n": 111
+  },
+  "Inflame|Shockwave": {
+   "s": 0.062,
+   "n": 97
+  },
+  "Metallicize|Shockwave": {
+   "s": 0.018,
+   "n": 69
+  },
+  "Blood for Blood|Shrug It Off": {
+   "s": 0.05,
+   "n": 44
+  },
+  "Demon Form|Ghostly Armor": {
+   "s": 0.126,
+   "n": 40
+  },
+  "Flame Barrier|Ghostly Armor": {
+   "s": 0.182,
+   "n": 47
+  },
+  "Ghostly Armor|Impervious": {
+   "s": 0.043,
+   "n": 51
+  },
+  "Ghostly Armor|Shockwave": {
+   "s": 0.208,
+   "n": 59
+  },
+  "Ghostly Armor|Twin Strike": {
+   "s": 0.193,
+   "n": 34
+  },
+  "Impervious|Second Wind": {
+   "s": 0.199,
+   "n": 79
+  },
+  "Second Wind|Shockwave": {
+   "s": 0.179,
+   "n": 76
+  },
+  "Shockwave|True Grit": {
+   "s": 0.099,
+   "n": 96
+  },
+  "Shockwave|Whirlwind": {
+   "s": 0.057,
+   "n": 71
+  },
+  "Twin Strike|Whirlwind": {
+   "s": 0.091,
+   "n": 43
+  },
+  "Carnage|Fiend Fire": {
+   "s": 0.417,
+   "n": 31
+  },
+  "Carnage|Power Through": {
+   "s": 0.175,
+   "n": 42
+  },
+  "Cleave|Metallicize": {
+   "s": 0.139,
+   "n": 45
+  },
+  "Cleave|Shockwave": {
+   "s": 0.057,
+   "n": 56
+  },
+  "Corruption|Power Through": {
+   "s": 0.211,
+   "n": 48
+  },
+  "Disarm|Fiend Fire": {
+   "s": 0.135,
+   "n": 40
+  },
+  "Disarm|Juggernaut": {
+   "s": 0.052,
+   "n": 31
+  },
+  "Disarm|Power Through": {
+   "s": 0.219,
+   "n": 75
+  },
+  "Fiend Fire|Power Through": {
+   "s": 0.268,
+   "n": 50
+  },
+  "Fiend Fire|Shockwave": {
+   "s": 0.162,
+   "n": 53
+  },
+  "Fire Breathing|Metallicize": {
+   "s": 0.195,
+   "n": 38
+  },
+  "Fire Breathing|Power Through": {
+   "s": 0.61,
+   "n": 66
+  },
+  "Juggernaut|Power Through": {
+   "s": 0.334,
+   "n": 45
+  },
+  "Power Through|Shockwave": {
+   "s": 0.029,
+   "n": 80
+  },
+  "Power Through|Wild Strike": {
+   "s": 0.278,
+   "n": 33
+  },
+  "Shockwave|Sword Boomerang": {
+   "s": 0.032,
+   "n": 63
+  },
+  "Shockwave|Wild Strike": {
+   "s": 0.051,
+   "n": 31
+  },
+  "Carnage|Offering": {
+   "s": 0.032,
+   "n": 49
+  },
+  "Evolve|Immolate": {
+   "s": 0.154,
+   "n": 42
+  },
+  "Evolve|Second Wind": {
+   "s": 0.409,
+   "n": 66
+  },
+  "Exhume|Offering": {
+   "s": 0.121,
+   "n": 49
+  },
+  "Exhume|Second Wind": {
+   "s": 0.49,
+   "n": 43
+  },
+  "Ghostly Armor|Immolate": {
+   "s": 0.127,
+   "n": 31
+  },
+  "Immolate|Uppercut": {
+   "s": 0.218,
+   "n": 41
+  },
+  "Immolate|Sword Boomerang": {
+   "s": 0.006,
+   "n": 35
+  },
+  "Bludgeon|Heavy Blade": {
+   "s": 0.152,
+   "n": 31
+  },
+  "Bludgeon|Shockwave": {
+   "s": 0.24,
+   "n": 37
+  },
+  "Bludgeon|Shrug It Off": {
+   "s": 0.109,
+   "n": 58
+  },
+  "Body Slam|Burning Pact": {
+   "s": 0.385,
+   "n": 80
+  },
+  "Burning Pact|Entrench": {
+   "s": 0.361,
+   "n": 53
+  },
+  "Burning Pact|Impervious": {
+   "s": 0.165,
+   "n": 67
+  },
+  "Burning Pact|Power Through": {
+   "s": 0.42,
+   "n": 72
+  },
+  "Burning Pact|Shockwave": {
+   "s": 0.123,
+   "n": 63
+  },
+  "Carnage|Feel No Pain": {
+   "s": 0.209,
+   "n": 48
+  },
+  "Clothesline|Feel No Pain": {
+   "s": 0.001,
+   "n": 44
+  },
+  "Clothesline|Shockwave": {
+   "s": 0.179,
+   "n": 56
+  },
+  "Disarm|Double Tap": {
+   "s": 0.072,
+   "n": 42
+  },
+  "Disarm|Entrench": {
+   "s": 0.209,
+   "n": 58
+  },
+  "Entrench|Feel No Pain": {
+   "s": 0.235,
+   "n": 72
+  },
+  "Entrench|Power Through": {
+   "s": 0.501,
+   "n": 85
+  },
+  "Feel No Pain|Shockwave": {
+   "s": 0.257,
+   "n": 111
+  },
+  "Impervious|Power Through": {
+   "s": 0.094,
+   "n": 87
+  },
+  "Anger|Shockwave": {
+   "s": 0.225,
+   "n": 32
+  },
+  "Battle Trance|Intimidate": {
+   "s": 0.034,
+   "n": 34
+  },
+  "Berserk|Impervious": {
+   "s": 0.036,
+   "n": 30
+  },
+  "Berserk|Inflame": {
+   "s": 0.154,
+   "n": 33
+  },
+  "Berserk|Shrug It Off": {
+   "s": 0.099,
+   "n": 56
+  },
+  "Carnage|Demon Form": {
+   "s": 0.317,
+   "n": 42
+  },
+  "Cleave|Demon Form": {
+   "s": 0.363,
+   "n": 56
+  },
+  "Clothesline|Twin Strike": {
+   "s": 0.427,
+   "n": 42
+  },
+  "Demon Form|Warcry": {
+   "s": 0.027,
+   "n": 40
+  },
+  "Flex|Warcry": {
+   "s": 0.232,
+   "n": 53
+  },
+  "Impervious|Warcry": {
+   "s": 0.056,
+   "n": 57
+  },
+  "Inflame|Warcry": {
+   "s": 0.043,
+   "n": 55
+  },
+  "Intimidate|Warcry": {
+   "s": 0.608,
+   "n": 32
+  },
+  "Perfected Strike|Shockwave": {
+   "s": 0.12,
+   "n": 30
+  },
+  "Perfected Strike|Twin Strike": {
+   "s": 1,
+   "n": 46
+  },
+  "Seeing Red|Shockwave": {
+   "s": 0.15,
+   "n": 68
+  },
+  "Seeing Red|Warcry": {
+   "s": 0.308,
+   "n": 46
+  },
+  "Shockwave|Warcry": {
+   "s": 0.11,
+   "n": 59
+  },
+  "Thunderclap|Warcry": {
+   "s": 0.142,
+   "n": 34
+  },
+  "Evolve|True Grit": {
+   "s": 0.169,
+   "n": 71
+  },
+  "Barricade|Disarm": {
+   "s": 0.087,
+   "n": 63
+  },
+  "Barricade|Flame Barrier": {
+   "s": 0.049,
+   "n": 64
+  },
+  "Barricade|Iron Wave": {
+   "s": 0.055,
+   "n": 36
+  },
+  "Barricade|Juggernaut": {
+   "s": 0.419,
+   "n": 47
+  },
+  "Barricade|Metallicize": {
+   "s": 0.1,
+   "n": 61
+  },
+  "Barricade|Shockwave": {
+   "s": 0.02,
+   "n": 76
+  },
+  "Barricade|Shrug It Off": {
+   "s": 0.092,
+   "n": 146
+  },
+  "Barricade|True Grit": {
+   "s": 0.315,
+   "n": 97
+  },
+  "Flame Barrier|Juggernaut": {
+   "s": 0.253,
+   "n": 40
+  },
+  "Heavy Blade|Iron Wave": {
+   "s": 0.092,
+   "n": 42
+  },
+  "Iron Wave|Twin Strike": {
+   "s": 0.267,
+   "n": 32
+  },
+  "Juggernaut|True Grit": {
+   "s": 0.153,
+   "n": 42
+  },
+  "Evolve|Sentinel": {
+   "s": 0.234,
+   "n": 30
+  },
+  "Barricade|Carnage": {
+   "s": 0.035,
+   "n": 35
+  },
+  "Barricade|Feel No Pain": {
+   "s": 0.397,
+   "n": 104
+  },
+  "Barricade|Immolate": {
+   "s": 0.013,
+   "n": 43
+  },
+  "Barricade|Seeing Red": {
+   "s": 0.068,
+   "n": 51
+  },
+  "Barricade|Warcry": {
+   "s": 0.045,
+   "n": 45
+  },
+  "Blood for Blood|Inflame": {
+   "s": 0.316,
+   "n": 32
+  },
+  "Cleave|Immolate": {
+   "s": 0.121,
+   "n": 34
+  },
+  "Clothesline|Immolate": {
+   "s": 0.271,
+   "n": 35
+  },
+  "Disarm|Immolate": {
+   "s": 0.084,
+   "n": 44
+  },
+  "Feel No Pain|Warcry": {
+   "s": 0.139,
+   "n": 57
+  },
+  "Headbutt|Immolate": {
+   "s": 0.324,
+   "n": 45
+  },
+  "Immolate|Metallicize": {
+   "s": 0.107,
+   "n": 43
+  },
+  "Immolate|Thunderclap": {
+   "s": 0.094,
+   "n": 32
+  },
+  "Immolate|True Grit": {
+   "s": 0.029,
+   "n": 51
+  },
+  "Immolate|Warcry": {
+   "s": 0.205,
+   "n": 37
+  },
+  "Infernal Blade|Warcry": {
+   "s": 0.557,
+   "n": 34
+  },
+  "Cleave|Ghostly Armor": {
+   "s": 0.145,
+   "n": 32
+  },
+  "Dual Wield|True Grit": {
+   "s": 0.05,
+   "n": 34
+  },
+  "Entrench|Ghostly Armor": {
+   "s": 0.068,
+   "n": 34
+  },
+  "Entrench|True Grit": {
+   "s": 0.277,
+   "n": 76
+  },
+  "Exhume|Shockwave": {
+   "s": 0.124,
+   "n": 43
+  },
+  "Exhume|True Grit": {
+   "s": 0.153,
+   "n": 42
+  },
+  "Ghostly Armor|Seeing Red": {
+   "s": 0.104,
+   "n": 34
+  },
+  "Ghostly Armor|Spot Weakness": {
+   "s": 0.074,
+   "n": 42
+  },
+  "Ghostly Armor|Sword Boomerang": {
+   "s": 0.12,
+   "n": 36
+  },
+  "Infernal Blade|Shockwave": {
+   "s": 0.008,
+   "n": 34
+  },
+  "Immolate|Impervious": {
+   "s": 0.015,
+   "n": 54
+  },
+  "Immolate|Shockwave": {
+   "s": 0.294,
+   "n": 70
+  },
+  "Barricade|Battle Trance": {
+   "s": 0.069,
+   "n": 87
+  },
+  "Barricade|Burning Pact": {
+   "s": 0.42,
+   "n": 69
+  },
+  "Barricade|Dark Embrace": {
+   "s": 0.422,
+   "n": 74
+  },
+  "Barricade|Impervious": {
+   "s": 0.255,
+   "n": 98
+  },
+  "Barricade|Offering": {
+   "s": 0.021,
+   "n": 87
+  },
+  "Barricade|Second Wind": {
+   "s": 0.424,
+   "n": 79
+  },
+  "Battle Trance|Dark Embrace": {
+   "s": 0.061,
+   "n": 69
+  },
+  "Burning Pact|Dark Embrace": {
+   "s": 0.469,
+   "n": 58
+  },
+  "Burning Pact|Second Wind": {
+   "s": 0.594,
+   "n": 70
+  },
+  "Burning Pact|True Grit": {
+   "s": 0.349,
+   "n": 75
+  },
+  "Carnage|Dark Embrace": {
+   "s": 0.258,
+   "n": 35
+  },
+  "Dark Embrace|Impervious": {
+   "s": 0.197,
+   "n": 74
+  },
+  "Dark Embrace|Offering": {
+   "s": 0.135,
+   "n": 78
+  },
+  "Juggernaut|Second Wind": {
+   "s": 0.34,
+   "n": 37
+  },
+  "Double Tap|Immolate": {
+   "s": 0.169,
+   "n": 34
+  },
+  "Entrench|Evolve": {
+   "s": 0.291,
+   "n": 56
+  },
+  "Entrench|Warcry": {
+   "s": 0.054,
+   "n": 37
+  },
+  "Evolve|Warcry": {
+   "s": 0.014,
+   "n": 37
+  },
+  "Flame Barrier|Warcry": {
+   "s": 0.125,
+   "n": 49
+  },
+  "Pommel Strike|Warcry": {
+   "s": 0.039,
+   "n": 55
+  },
+  "Barricade|Power Through": {
+   "s": 0.427,
+   "n": 97
+  },
+  "Battle Trance|Ghostly Armor": {
+   "s": 0.016,
+   "n": 53
+  },
+  "Battle Trance|Power Through": {
+   "s": 0.105,
+   "n": 94
+  },
+  "Burning Pact|Immolate": {
+   "s": 0.256,
+   "n": 41
+  },
+  "Burning Pact|Seeing Red": {
+   "s": 0.255,
+   "n": 46
+  },
+  "Burning Pact|Whirlwind": {
+   "s": 0.075,
+   "n": 44
+  },
+  "Clothesline|Ghostly Armor": {
+   "s": 0.438,
+   "n": 38
+  },
+  "Dark Embrace|Disarm": {
+   "s": 0.261,
+   "n": 60
+  },
+  "Dark Embrace|Havoc": {
+   "s": 0.595,
+   "n": 31
+  },
+  "Dark Embrace|Immolate": {
+   "s": 0.085,
+   "n": 37
+  },
+  "Disarm|Ghostly Armor": {
+   "s": 0.099,
+   "n": 41
+  },
+  "Disarm|Second Wind": {
+   "s": 0.146,
+   "n": 57
+  },
+  "Ghostly Armor|Pummel": {
+   "s": 0.32,
+   "n": 33
+  },
+  "Havoc|Impervious": {
+   "s": 0.178,
+   "n": 32
+  },
+  "Havoc|Pommel Strike": {
+   "s": 0.166,
+   "n": 31
+  },
+  "Havoc|Second Wind": {
+   "s": 0.563,
+   "n": 32
+  },
+  "Immolate|Power Through": {
+   "s": 0.101,
+   "n": 49
+  },
+  "Power Through|Second Wind": {
+   "s": 0.597,
+   "n": 98
+  },
+  "Power Through|Seeing Red": {
+   "s": 0.006,
+   "n": 50
+  },
+  "Dark Embrace|Entrench": {
+   "s": 0.482,
+   "n": 64
+  },
+  "Dark Embrace|Shockwave": {
+   "s": 0.294,
+   "n": 80
+  },
+  "Barricade|Body Slam": {
+   "s": 0.632,
+   "n": 137
+  },
+  "Barricade|Entrench": {
+   "s": 0.754,
+   "n": 105
+  },
+  "Barricade|Exhume": {
+   "s": 0.233,
+   "n": 39
+  },
+  "Exhume|Power Through": {
+   "s": 0.334,
+   "n": 45
+  },
+  "Exhume|Warcry": {
+   "s": 0.378,
+   "n": 32
+  },
+  "Offering|Power Through": {
+   "s": 0.098,
+   "n": 98
+  },
+  "Power Through|Warcry": {
+   "s": 0.067,
+   "n": 48
+  },
+  "Demon Form|Iron Wave": {
+   "s": 0.127,
+   "n": 35
+  },
+  "Ghostly Armor|Headbutt": {
+   "s": 0.186,
+   "n": 36
+  },
+  "Disarm|Sentinel": {
+   "s": 0.271,
+   "n": 35
+  },
+  "Offering|Shockwave": {
+   "s": 0.094,
+   "n": 115
+  },
+  "Sentinel|Shockwave": {
+   "s": 0.15,
+   "n": 40
+  },
+  "Dropkick|Shockwave": {
+   "s": 0.277,
+   "n": 44
+  },
+  "Limit Break|Shockwave": {
+   "s": 0.001,
+   "n": 81
+  },
+  "Burning Pact|Sentinel": {
+   "s": 0.513,
+   "n": 35
+  },
+  "Barricade|Corruption": {
+   "s": 0.274,
+   "n": 49
+  },
+  "Barricade|Sentinel": {
+   "s": 0.101,
+   "n": 31
+  },
+  "Battle Trance|Bludgeon": {
+   "s": 0.04,
+   "n": 33
+  },
+  "Intimidate|Offering": {
+   "s": 0.043,
+   "n": 36
+  },
+  "Warcry|Whirlwind": {
+   "s": 0.007,
+   "n": 39
+  },
+  "Blood for Blood|Pommel Strike": {
+   "s": 0.343,
+   "n": 33
+  },
+  "Demon Form|Exhume": {
+   "s": 0.103,
+   "n": 31
+  },
+  "Perfected Strike|Pommel Strike": {
+   "s": 0.631,
+   "n": 50
+  },
+  "Berserk|Feel No Pain": {
+   "s": 0.152,
+   "n": 31
+  },
+  "Berserk|Offering": {
+   "s": 0.258,
+   "n": 42
+  },
+  "Evolve|Shockwave": {
+   "s": 0.117,
+   "n": 71
+  },
+  "Burning Pact|Fiend Fire": {
+   "s": 0.215,
+   "n": 34
+  },
+  "Dark Embrace|Evolve": {
+   "s": 0.41,
+   "n": 62
+  },
+  "Dark Embrace|Exhume": {
+   "s": 0.576,
+   "n": 44
+  },
+  "Dark Embrace|Fire Breathing": {
+   "s": 0.152,
+   "n": 32
+  },
+  "Entrench|Fiend Fire": {
+   "s": 0.004,
+   "n": 30
+  },
+  "Evolve|Fiend Fire": {
+   "s": 0.227,
+   "n": 39
+  },
+  "Evolve|Power Through": {
+   "s": 0.551,
+   "n": 93
+  },
+  "Power Through|Sentinel": {
+   "s": 0.314,
+   "n": 40
+  },
+  "Body Slam|Second Wind": {
+   "s": 0.487,
+   "n": 101
+  },
+  "Infernal Blade|Twin Strike": {
+   "s": 0.544,
+   "n": 34
+  },
+  "Havoc|Offering": {
+   "s": 0.261,
+   "n": 39
+  },
+  "Iron Wave|Sword Boomerang": {
+   "s": 0.197,
+   "n": 34
+  },
+  "Berserk|Pommel Strike": {
+   "s": 0.055,
+   "n": 30
+  },
+  "Barricade|Fiend Fire": {
+   "s": 0.159,
+   "n": 43
+  },
+  "Ghostly Armor|Warcry": {
+   "s": 0.417,
+   "n": 42
+  },
+  "Second Wind|Warcry": {
+   "s": 0.204,
+   "n": 45
+  },
+  "Ghostly Armor|Metallicize": {
+   "s": 0.42,
+   "n": 54
+  },
+  "Barricade|Evolve": {
+   "s": 0.337,
+   "n": 72
+  },
+  "Burning Pact|Warcry": {
+   "s": 0.266,
+   "n": 42
+  },
+  "Dark Embrace|Warcry": {
+   "s": 0.175,
+   "n": 41
+  },
+  "Flame Barrier|Wild Strike": {
+   "s": 0.252,
+   "n": 31
+  },
+  "Impervious|Wild Strike": {
+   "s": 0.064,
+   "n": 32
+  },
+  "Pommel Strike|Wild Strike": {
+   "s": 0.306,
+   "n": 40
+  },
+  "Barricade|Fire Breathing": {
+   "s": 0.291,
+   "n": 46
+  },
+  "Battle Trance|Exhume": {
+   "s": 0.149,
+   "n": 48
+  },
+  "Impervious|Sentinel": {
+   "s": 0.106,
+   "n": 39
+  },
+  "Fire Breathing|Impervious": {
+   "s": 0.129,
+   "n": 49
+  },
+  "Berserk|Body Slam": {
+   "s": 0.079,
+   "n": 30
+  },
+  "Offering|Rampage": {
+   "s": 0.073,
+   "n": 31
+  },
+  "Havoc|Warcry": {
+   "s": 0.747,
+   "n": 32
+  },
+  "Pummel|Warcry": {
+   "s": 0.159,
+   "n": 31
+  },
+  "Sentinel|Warcry": {
+   "s": 0.507,
+   "n": 33
+  }
+ }
+}

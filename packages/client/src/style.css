@@ -1,0 +1,165 @@
+@font-face { font-family: 'Galmuri11'; src: url('/assets/fonts/Galmuri11.woff2') format('woff2'); }
+@font-face { font-family: 'Galmuri11'; font-weight: bold; src: url('/assets/fonts/Galmuri11-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Galmuri9'; src: url('/assets/fonts/Galmuri9.woff2') format('woff2'); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: 'Galmuri11', sans-serif;
+  color: #f3e9d2;
+  background: #1d1a24 url('/assets/tiles/floor_1.png') repeat;
+  background-size: 48px 48px;
+  image-rendering: pixelated;
+  overflow: hidden;
+  user-select: none;
+}
+#app { height: 100vh; display: flex; flex-direction: column; }
+img, .px { image-rendering: pixelated; }
+.dim { color: #b5a98c; }
+.small { font-size: 12px; }
+
+/* 패널·버튼 (Kenney UI RPG Expansion, 9-slice) */
+.panel {
+  border: 16px solid transparent;
+  border-image: url('/assets/ui/panel_brown.png') 16 fill stretch;
+  padding: 6px 10px;
+}
+.panel.light { border-image: url('/assets/ui/panel_beige.png') 16 fill stretch; color: #3b2a1a; }
+.inset { border: 10px solid transparent; border-image: url('/assets/ui/panelInset_brown.png') 10 fill stretch; padding: 4px; }
+button {
+  font-family: inherit; font-size: 15px; color: #fff; cursor: pointer;
+  border: 10px solid transparent; border-image: url('/assets/ui/buttonLong_brown.png') 10 fill stretch;
+  background: none; padding: 2px 14px; min-width: 110px; text-shadow: 1px 1px 0 #0008;
+}
+button:active { border-image-source: url('/assets/ui/buttonLong_brown_pressed.png'); }
+button.blue { border-image-source: url('/assets/ui/buttonLong_blue.png'); }
+button.blue:active { border-image-source: url('/assets/ui/buttonLong_blue_pressed.png'); }
+button:disabled { filter: grayscale(1) brightness(0.7); cursor: not-allowed; }
+button.mini { min-width: 0; font-size: 12px; padding: 0 6px; }
+input { font-family: inherit; font-size: 16px; padding: 6px 8px; border: 2px solid #5a4630; background: #f3e9d2; color: #3b2a1a; }
+
+/* 로비 */
+.lobby { margin: auto; text-align: center; width: 460px; }
+.lobby h1 { font-size: 26px; margin: 8px 0 16px; text-shadow: 2px 2px 0 #000; }
+.lobby .row { display: flex; gap: 8px; justify-content: center; align-items: center; margin: 10px 0; }
+
+/* 카드 (cafeDraw Fantasy Card Assets) */
+.card {
+  position: relative; width: 120px; height: 154px; flex: none;
+  background-size: 100% 100%; image-rendering: pixelated;
+  color: #fff; font-size: 11px; cursor: pointer; transition: transform 0.12s;
+}
+.card.Attack { background-image: url('/assets/cards/red.png'); }
+.card.Skill { background-image: url('/assets/cards/blue.png'); }
+.card.Power { background-image: url('/assets/cards/yellow.png'); color: #3b2a1a; }
+.card.Status { background-image: url('/assets/cards/grey.png'); }
+.card .cost {
+  position: absolute; left: -6px; top: -6px; width: 26px; height: 26px; border-radius: 50%;
+  background: #2b6cb0; border: 2px solid #f3e9d2; color: #fff; font-weight: bold; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; text-shadow: 1px 1px 0 #000;
+}
+.card .cost.free { background: #2f855a; }
+.card .name {
+  position: absolute; left: 10px; right: 10px; top: 8px; height: 22px; text-align: center; font-weight: bold; font-size: 12px;
+  background: url('/assets/cards/namebar_wood.png') center / 100% 100%; color: #fff; line-height: 22px; text-shadow: 1px 1px 0 #000;
+  white-space: nowrap; overflow: hidden;
+}
+.card .type { position: absolute; top: 34px; width: 100%; text-align: center; font-size: 10px; opacity: 0.85; }
+.card .text {
+  position: absolute; left: 12px; right: 12px; top: 50px; bottom: 12px; background: #f3e9d2ee; color: #2a2118;
+  border-radius: 3px; padding: 4px; font-family: 'Galmuri9', sans-serif; font-size: 10px; line-height: 1.35; overflow: hidden;
+}
+.card .count {
+  position: absolute; right: -6px; top: -6px; background: #111c; border: 2px solid #f3e9d2; border-radius: 8px; padding: 0 5px; font-size: 13px; color: #fff;
+}
+.card.disabled { filter: grayscale(0.8) brightness(0.65); cursor: default; }
+.card.playable:hover { transform: translateY(-14px) scale(1.06); z-index: 5; }
+.card.dragging { opacity: 0.35; }
+.card.selected { outline: 3px solid #ffd54a; }
+.drag-ghost { position: fixed; pointer-events: none; z-index: 1000; transform: rotate(-4deg) scale(1.08); }
+
+/* 덱 구성 화면 */
+.prep { display: flex; flex-direction: column; height: 100%; padding: 8px; gap: 8px; }
+.prep .top { display: flex; justify-content: space-between; align-items: center; }
+.prep .main { display: flex; gap: 8px; flex: 1; min-height: 0; }
+.prep .poolArea { flex: 3; display: flex; flex-direction: column; min-height: 0; }
+.prep .grid { display: flex; flex-wrap: wrap; gap: 14px 10px; overflow-y: auto; padding: 10px; align-content: flex-start; }
+.prep .deckArea { flex: 1; min-width: 260px; display: flex; flex-direction: column; min-height: 0; }
+.prep .deckList { overflow-y: auto; flex: 1; }
+.deckRow { display: flex; justify-content: space-between; padding: 3px 6px; margin: 2px 0; background: #0003; cursor: pointer; font-size: 13px; }
+.deckRow:hover { background: #fff2; }
+.deckRow .c { display: inline-block; width: 18px; text-align: center; background: #2b6cb0; border-radius: 50%; margin-right: 6px; }
+.deckRow.Attack { border-left: 4px solid #c53030; }
+.deckRow.Skill { border-left: 4px solid #2b6cb0; }
+.deckRow.Power { border-left: 4px solid #d69e2e; }
+.curve { display: flex; align-items: flex-end; gap: 4px; height: 60px; margin: 6px 0; }
+.curve div { flex: 1; background: #d69e2e; position: relative; min-height: 2px; }
+.curve span { position: absolute; bottom: -16px; width: 100%; text-align: center; font-size: 11px; }
+.filters { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.filters button.on { border-image-source: url('/assets/ui/buttonLong_blue.png'); }
+.augments { display: flex; gap: 16px; justify-content: center; margin: 10px; }
+.augment { width: 300px; cursor: pointer; }
+.augment:hover { transform: translateY(-4px); }
+.augment h3 { margin: 4px 0; }
+.timer { font-size: 20px; }
+.timer.warn { color: #ff6b6b; }
+
+/* 대결 화면 */
+.battle { display: flex; flex-direction: column; height: 100%; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #0008; }
+.arena {
+  flex: 1; display: flex; justify-content: space-around; align-items: flex-end; padding: 10px 40px 0; min-height: 0; position: relative;
+  background: url('/assets/tiles/wall_mid.png') repeat-x top / 64px 64px;
+}
+.fighter { display: flex; flex-direction: column; align-items: center; position: relative; width: 260px; }
+.fighter .sprite { width: 96px; height: 168px; background-size: 100% 100%; image-rendering: pixelated; }
+.fighter.right .sprite { transform: scaleX(-1); }
+.fighter .sprite.hit { animation: hit 0.3s; }
+@keyframes hit { 0%,100% { filter: none; } 50% { filter: brightness(3) saturate(0); translate: 6px 0; } }
+.fighter .name { font-size: 14px; margin-top: 4px; }
+.forecast { min-height: 34px; font-size: 22px; font-weight: bold; text-shadow: 2px 2px 0 #000; display: flex; gap: 8px; align-items: center; }
+.forecast .atk { color: #ff8a80; }
+.forecast .blk { color: #90cdf4; }
+.forecast .tier1 { color: #fff59d; }
+.forecast .tier2 { color: #ffb74d; }
+.forecast .tier3 { color: #ff5252; }
+.forecast .pop { animation: pop 0.35s; }
+@keyframes pop { 0% { transform: scale(1.8); } 100% { transform: scale(1); } }
+.scoreBox { font-size: 30px; font-weight: bold; text-shadow: 2px 2px 0 #000; }
+.scoreBox small { font-size: 13px; display: block; text-align: center; color: #d6c8a8; }
+.statuses { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; min-height: 22px; font-size: 12px; }
+.statuses span { background: #000a; border: 1px solid #fff5; padding: 1px 5px; border-radius: 3px; }
+.statuses .bad { border-color: #ff6b6b; }
+.statuses .good { border-color: #68d391; }
+.conditional { font-size: 11px; color: #fbd38d; max-width: 260px; text-align: center; }
+.floating { position: absolute; font-size: 26px; font-weight: bold; text-shadow: 2px 2px 0 #000; animation: floatUp 0.9s forwards; pointer-events: none; z-index: 20; }
+@keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-60px); } }
+.fx { position: absolute; width: 140px; height: 140px; background-size: contain; pointer-events: none; animation: fx 0.45s forwards; mix-blend-mode: screen; z-index: 15; }
+@keyframes fx { 0% { opacity: 1; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.3); } }
+.dropzone { outline: 3px dashed #ffd54a88; outline-offset: 6px; }
+.played { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-size: 12px; max-width: 50%; text-align: center; }
+
+.bottom { display: flex; align-items: flex-end; padding: 6px 12px 10px; gap: 12px; background: linear-gradient(transparent, #000a); }
+.pileBox { width: 120px; text-align: center; }
+.energy {
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 6px; background: radial-gradient(#ffcf6b, #c05621);
+  display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #fff; text-shadow: 2px 2px 0 #000; border: 3px solid #f3e9d2;
+}
+.pile { cursor: pointer; padding: 4px; background: #0006; border: 1px solid #fff3; margin-top: 4px; font-size: 13px; }
+.hand { flex: 1; display: flex; justify-content: center; align-items: flex-end; gap: 0; min-height: 170px; }
+.hand .card { margin: 0 -8px; }
+
+.overlay { position: fixed; inset: 0; background: #000b; display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal { max-width: 900px; max-height: 85vh; overflow-y: auto; }
+.modal .cards { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 10px; }
+.log { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); width: 420px; max-height: 260px; overflow-y: auto; font-size: 12px; z-index: 10; }
+.log div { padding: 1px 4px; }
+.log .p0 { color: #9ae6b4; }
+.log .p1 { color: #feb2b2; }
+.log .cur { background: #fff2; }
+.toast { position: fixed; bottom: 200px; left: 50%; transform: translateX(-50%); background: #000c; padding: 8px 16px; border: 1px solid #ff6b6b; z-index: 200; }
+.result h2 { font-size: 30px; margin: 4px 0; text-align: center; }
+.result .decks { display: flex; gap: 16px; }
+.result .decks > div { flex: 1; }
+.credits { position: fixed; right: 6px; bottom: 4px; font-size: 10px; opacity: 0.6; }
+.credits a { color: inherit; }

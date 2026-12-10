@@ -1,0 +1,19 @@
+{
+  "name": "deck-duel-prototype",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "npm run build -w @dd/client && npm run start -w @dd/server",
+    "build": "npm run build -w @dd/client",
+    "start": "npm run start -w @dd/server",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/shared && tsc -p packages/server && tsc -p packages/client",
+    "synergy": "node tools/build-synergy.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "tsx": "^4.19.0"
+  }
+}
