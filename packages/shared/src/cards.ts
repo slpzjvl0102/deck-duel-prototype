@@ -46,7 +46,7 @@ card({ id: 'Burn', type: 'Status', rarity: 'status', cost: -2, text: '사용 불
 card({ id: 'Anger', type: 'Attack', rarity: 'common', cost: 0, text: '피해 8. 버린 더미에 이 카드 복사본 추가', play: (c) => { c.op(atk(8)); c.addCard('Anger', 'discard'); } });
 card({ id: 'Body Slam', type: 'Attack', rarity: 'common', cost: 0, text: '현재 방어만큼 피해', play: (c) => c.op({ k: 'bodySlam' }) });
 card({
-  id: 'Clash', type: 'Attack', rarity: 'common', cost: 0, text: '손패가 전부 Attack일 때만 사용. 피해 18',
+  id: 'Clash', type: 'Attack', rarity: 'common', cost: 0, text: '손패가 전부 공격 카드일 때만 사용. 피해 18',
   canPlay: (f) => f.hand.every((u) => getCard(f.cards[u].defId).type === 'Attack'),
   play: (c) => c.op(atk(18)),
 });
@@ -79,10 +79,10 @@ card({
 card({ id: 'Heavy Blade', type: 'Attack', rarity: 'common', cost: 2, text: '피해 14. 힘 5배 적용', play: (c) => c.op({ k: 'attack', base: 14, hits: 1, strMul: 5 }) });
 card({ id: 'Iron Wave', type: 'Attack', rarity: 'common', cost: 1, text: '방어 7, 피해 7', play: (c) => { c.op({ k: 'block', amount: 7 }); c.op(atk(7)); } });
 card({
-  id: 'Perfected Strike', type: 'Attack', rarity: 'common', cost: 2, text: '피해 6 + 이름에 "Strike"가 든 카드당 +3',
+  id: 'Perfected Strike', type: 'Attack', rarity: 'common', cost: 2, text: '피해 6 + 이름에 "타격"이 든 카드당 +3',
   play: (c) => {
     const f = c.flow;
-    const n = [...f.hand, ...f.draw, ...f.discard, c.self].filter((u) => f.cards[u].defId.includes('Strike')).length;
+    const n = [...f.hand, ...f.draw, ...f.discard, c.self].filter((u) => cardName(f.cards[u].defId).includes('타격')).length;
     c.op(atk(6 + 3 * n));
   },
 });
@@ -110,7 +110,7 @@ card({
     if (pick !== undefined) c.moveToDrawTop(pick);
   },
 });
-card({ id: 'Wild Strike', type: 'Attack', rarity: 'common', cost: 1, text: '피해 17. 뽑을 더미에 Wound 1장', play: (c) => { c.op(atk(17)); c.addCard('Wound', 'drawRandom'); } });
+card({ id: 'Wild Strike', type: 'Attack', rarity: 'common', cost: 1, text: '피해 17. 뽑을 더미에 상처 1장', play: (c) => { c.op(atk(17)); c.addCard('Wound', 'drawRandom'); } });
 
 // ── Uncommon ──
 card({ id: 'Battle Trance', type: 'Skill', rarity: 'uncommon', cost: 0, text: '드로우 4. 이번 턴 더 이상 드로우 불가', play: (c) => { c.draw(4); c.setNoDraw(); } });
@@ -137,7 +137,7 @@ card({
   play: (c) => { c.op(atk(8)); c.condReward('oppVuln', 1, 1); },
 });
 card({
-  id: 'Dual Wield', type: 'Skill', rarity: 'uncommon', cost: 1, text: '손패의 Attack/Power 1장을 골라 복사본 2장 추가',
+  id: 'Dual Wield', type: 'Skill', rarity: 'uncommon', cost: 1, text: '손패의 공격/파워 카드 1장을 골라 복사본 2장 추가',
   play: (c, ask) => {
     const opts = otherHand(c).filter((u) => ['Attack', 'Power'].includes(c.cardDef(u).type));
     const [pick] = ask({ prompt: '복사할 카드', from: 'hand', options: opts, min: 1, max: 1 });
@@ -155,15 +155,15 @@ card({
 card({ id: 'Ghostly Armor', type: 'Skill', rarity: 'uncommon', cost: 1, ethereal: true, text: '휘발성. 방어 13', play: (c) => c.op({ k: 'block', amount: 13 }) });
 card({ id: 'Hemokinesis', type: 'Attack', rarity: 'uncommon', cost: 1, text: 'HP 2 소모(상대 점수 +2), 피해 20', play: (c) => { c.loseHp(2); c.op(atk(20)); } });
 card({
-  id: 'Infernal Blade', type: 'Skill', rarity: 'uncommon', cost: 0, exhaust: true, text: '무작위 Attack 1장을 손패에 추가(이번 턴 비용 0). 소멸',
+  id: 'Infernal Blade', type: 'Skill', rarity: 'uncommon', cost: 0, exhaust: true, text: '무작위 공격 카드 1장을 손패에 추가(이번 턴 비용 0). 소멸',
   play: (c) => { c.addCard(c.rng.pick(c.allAttackIds()), 'hand', true); },
 });
 card({ id: 'Inflame', type: 'Power', rarity: 'uncommon', cost: 1, text: '힘 +3', play: (c) => c.op({ k: 'str', who: 'self', n: 3 }) });
 card({ id: 'Intimidate', type: 'Skill', rarity: 'uncommon', cost: 0, exhaust: true, text: '상대 약화 2. 소멸', play: (c) => c.op({ k: 'status', who: 'opp', s: 'weak', n: 2 }) });
 card({ id: 'Metallicize', type: 'Power', rarity: 'uncommon', cost: 1, text: '턴 종료 시 방어 4', play: (c) => c.op({ k: 'power', p: 'metallicize', n: 4 }) });
-card({ id: 'Power Through', type: 'Skill', rarity: 'uncommon', cost: 1, text: '손패에 Wound 2장, 방어 20', play: (c) => { c.addCard('Wound', 'hand'); c.addCard('Wound', 'hand'); c.op({ k: 'block', amount: 20 }); } });
+card({ id: 'Power Through', type: 'Skill', rarity: 'uncommon', cost: 1, text: '손패에 상처 2장, 방어 20', play: (c) => { c.addCard('Wound', 'hand'); c.addCard('Wound', 'hand'); c.op({ k: 'block', amount: 20 }); } });
 card({ id: 'Pummel', type: 'Attack', rarity: 'uncommon', cost: 1, exhaust: true, text: '피해 2 × 5회. 소멸', play: (c) => c.op(atk(2, 5)) });
-card({ id: 'Rage', type: 'Skill', rarity: 'uncommon', cost: 0, text: '이번 턴 Attack을 쓸 때마다 방어 5', play: (c) => c.addRage(5) });
+card({ id: 'Rage', type: 'Skill', rarity: 'uncommon', cost: 0, text: '이번 턴 공격 카드를 쓸 때마다 방어 5', play: (c) => c.addRage(5) });
 card({
   id: 'Rampage', type: 'Attack', rarity: 'uncommon', cost: 1, text: '피해 8. 쓸 때마다 이 카드 피해 +8 (판 동안)',
   play: (c) => {
@@ -172,10 +172,10 @@ card({
     inst.bonus = (inst.bonus ?? 0) + 8;
   },
 });
-card({ id: 'Reckless Charge', type: 'Attack', rarity: 'uncommon', cost: 0, text: '피해 10. 뽑을 더미에 Dazed 1장', play: (c) => { c.op(atk(10)); c.addCard('Dazed', 'drawRandom'); } });
+card({ id: 'Reckless Charge', type: 'Attack', rarity: 'uncommon', cost: 0, text: '피해 10. 뽑을 더미에 현기증 1장', play: (c) => { c.op(atk(10)); c.addCard('Dazed', 'drawRandom'); } });
 card({ id: 'Rupture', type: 'Power', rarity: 'uncommon', cost: 1, text: 'HP를 잃을 때마다 힘 +2', play: (c) => c.op({ k: 'power', p: 'rupture', n: 2 }) });
 card({
-  id: 'Second Wind', type: 'Skill', rarity: 'uncommon', cost: 1, text: '손패의 Attack 아닌 카드 전부 소멸, 장당 방어 7',
+  id: 'Second Wind', type: 'Skill', rarity: 'uncommon', cost: 1, text: '손패의 공격 카드가 아닌 카드 전부 소멸, 장당 방어 7',
   play: (c) => {
     for (const u of otherHand(c).filter((u) => !isAttack(c, u))) {
       c.exhaustCard(u);
@@ -186,7 +186,7 @@ card({
 card({ id: 'Seeing Red', type: 'Skill', rarity: 'uncommon', cost: 0, exhaust: true, text: '에너지 +2. 소멸', play: (c) => c.gainEnergy(2) });
 card({ id: 'Sentinel', type: 'Skill', rarity: 'uncommon', cost: 1, text: '방어 8. 이 카드가 소멸되면 에너지 +3', play: (c) => c.op({ k: 'block', amount: 8 }) });
 card({
-  id: 'Sever Soul', type: 'Attack', rarity: 'uncommon', cost: 2, text: '손패의 Attack 아닌 카드 전부 소멸, 피해 22',
+  id: 'Sever Soul', type: 'Attack', rarity: 'uncommon', cost: 2, text: '손패의 공격 카드가 아닌 카드 전부 소멸, 피해 22',
   play: (c) => {
     for (const u of otherHand(c).filter((u) => !isAttack(c, u))) c.exhaustCard(u);
     c.op(atk(22));
@@ -196,7 +196,7 @@ card({
   id: 'Shockwave', type: 'Skill', rarity: 'uncommon', cost: 2, exhaust: true, text: '상대 약화 5, 취약 5. 소멸',
   play: (c) => { c.op({ k: 'status', who: 'opp', s: 'weak', n: 5 }); c.op({ k: 'status', who: 'opp', s: 'vuln', n: 5 }); },
 });
-card({ id: 'Spot Weakness', type: 'Skill', rarity: 'uncommon', cost: 1, text: '상대가 이번 턴 Attack 카드를 1장 이상 쓰면 힘 +4 (결산 때 판정)', play: (c) => c.op({ k: 'condStr', n: 4, cond: 'oppUsedAttack' }) });
+card({ id: 'Spot Weakness', type: 'Skill', rarity: 'uncommon', cost: 1, text: '상대가 이번 턴 공격 카드를 1장 이상 쓰면 힘 +4 (결산 때 판정)', play: (c) => c.op({ k: 'condStr', n: 4, cond: 'oppUsedAttack' }) });
 card({
   id: 'Uppercut', type: 'Attack', rarity: 'uncommon', cost: 2, text: '피해 13, 약화 2, 취약 2',
   play: (c) => { c.op(atk(13)); c.op({ k: 'status', who: 'opp', s: 'weak', n: 2 }); c.op({ k: 'status', who: 'opp', s: 'vuln', n: 2 }); },
@@ -211,11 +211,11 @@ card({
 });
 card({ id: 'Bludgeon', type: 'Attack', rarity: 'rare', cost: 3, text: '피해 42', play: (c) => c.op(atk(42)) });
 card({ id: 'Brutality', type: 'Power', rarity: 'rare', cost: 0, innate: true, text: '선천성. 다음 턴부터 턴 시작 시 HP 1 소모(상대 점수 +1), 드로우 1', play: (c) => c.addFlowPower('brutality', 1) });
-card({ id: 'Corruption', type: 'Power', rarity: 'rare', cost: 2, text: 'Skill 비용 0, 사용한 Skill은 소멸', play: (c) => c.setCorruption() });
+card({ id: 'Corruption', type: 'Power', rarity: 'rare', cost: 2, text: '스킬 비용 0, 사용한 스킬은 소멸', play: (c) => c.setCorruption() });
 card({ id: 'Demon Form', type: 'Power', rarity: 'rare', cost: 3, text: '다음 턴부터 턴 시작 시 힘 +3', play: (c) => c.op({ k: 'power', p: 'demonForm', n: 3 }) });
-card({ id: 'Double Tap', type: 'Skill', rarity: 'rare', cost: 1, text: '이번 턴 다음 Attack 2장을 2번씩 발동', play: (c) => c.addDoubleTap(2) });
+card({ id: 'Double Tap', type: 'Skill', rarity: 'rare', cost: 1, text: '이번 턴 다음 공격 카드 2장을 2번씩 발동', play: (c) => c.addDoubleTap(2) });
 card({
-  id: 'Exhume', type: 'Skill', rarity: 'rare', cost: 0, exhaust: true, text: '소멸 더미 1장(Exhume 제외)을 손패로. 소멸',
+  id: 'Exhume', type: 'Skill', rarity: 'rare', cost: 0, exhaust: true, text: '소멸 더미 1장(발굴 제외)을 손패로. 소멸',
   play: (c, ask) => {
     const opts = c.flow.exhaust.filter((u) => c.cardDef(u).id !== 'Exhume');
     const [pick] = ask({ prompt: '손패로 가져올 카드', from: 'exhaust', options: opts, min: 1, max: 1 });
@@ -234,7 +234,7 @@ card({
     if (cards.length > 0) c.op(atk(10, cards.length));
   },
 });
-card({ id: 'Immolate', type: 'Attack', rarity: 'rare', cost: 2, text: '피해 28. 버린 더미에 Burn 1장', play: (c) => { c.op(atk(28)); c.addCard('Burn', 'discard'); } });
+card({ id: 'Immolate', type: 'Attack', rarity: 'rare', cost: 2, text: '피해 28. 버린 더미에 화상 1장', play: (c) => { c.op(atk(28)); c.addCard('Burn', 'discard'); } });
 card({ id: 'Impervious', type: 'Skill', rarity: 'rare', cost: 2, exhaust: true, text: '방어 40. 소멸', play: (c) => c.op({ k: 'block', amount: 40 }) });
 card({ id: 'Juggernaut', type: 'Power', rarity: 'rare', cost: 2, text: '방어를 얻을 때마다 상대에게 피해 7', play: (c) => c.op({ k: 'power', p: 'juggernaut', n: 7 }) });
 card({ id: 'Limit Break', type: 'Skill', rarity: 'rare', cost: 1, text: '힘 2배', play: (c) => c.op({ k: 'multStr', mul: 2 }) });
@@ -258,8 +258,86 @@ export function getCard(id: string): CardDef {
   return c;
 }
 
+/** 화면에 보이는 한국어 이름 (내부 id·이미지 파일명은 영어 그대로) */
+export const CARD_NAMES_KO: Record<string, string> = {
+  "Strike": "타격",
+  "Defend": "수비",
+  "Bash": "강타",
+  "Wound": "상처",
+  "Dazed": "현기증",
+  "Burn": "화상",
+  "Anger": "분노",
+  "Body Slam": "몸통 박치기",
+  "Clash": "격돌",
+  "Cleave": "가르기",
+  "Clothesline": "목 후려치기",
+  "Flex": "힘주기",
+  "Havoc": "대혼란",
+  "Headbutt": "박치기",
+  "Heavy Blade": "육중한 칼날",
+  "Iron Wave": "강철 파도",
+  "Perfected Strike": "완벽한 타격",
+  "Pommel Strike": "자루 타격",
+  "Shrug It Off": "털어내기",
+  "Sword Boomerang": "부메랑 검",
+  "Thunderclap": "천둥소리",
+  "True Grit": "굳은 의지",
+  "Twin Strike": "이중 타격",
+  "Warcry": "함성",
+  "Wild Strike": "거친 타격",
+  "Battle Trance": "전투 무아지경",
+  "Blood for Blood": "피에는 피",
+  "Bloodletting": "사혈",
+  "Burning Pact": "불타는 계약",
+  "Carnage": "대학살",
+  "Combust": "연소",
+  "Dark Embrace": "어둠의 포옹",
+  "Disarm": "무장 해제",
+  "Dropkick": "드롭킥",
+  "Dual Wield": "쌍수 무기",
+  "Entrench": "참호",
+  "Evolve": "진화",
+  "Feel No Pain": "무통",
+  "Fire Breathing": "불꽃 숨결",
+  "Flame Barrier": "화염 장벽",
+  "Ghostly Armor": "유령 갑옷",
+  "Hemokinesis": "혈류 조종",
+  "Infernal Blade": "지옥의 칼날",
+  "Inflame": "발화",
+  "Intimidate": "위협",
+  "Metallicize": "금속화",
+  "Power Through": "밀어붙이기",
+  "Pummel": "연타",
+  "Rage": "격노",
+  "Rampage": "광란",
+  "Reckless Charge": "무모한 돌진",
+  "Rupture": "파열",
+  "Second Wind": "재충전",
+  "Seeing Red": "격분",
+  "Sentinel": "파수꾼",
+  "Sever Soul": "영혼 절단",
+  "Shockwave": "충격파",
+  "Spot Weakness": "약점 포착",
+  "Uppercut": "어퍼컷",
+  "Whirlwind": "소용돌이",
+  "Barricade": "바리케이드",
+  "Berserk": "광전사",
+  "Bludgeon": "몽둥이질",
+  "Brutality": "잔혹함",
+  "Corruption": "타락",
+  "Demon Form": "악마 형상",
+  "Double Tap": "연속 공격",
+  "Exhume": "발굴",
+  "Fiend Fire": "악마의 불길",
+  "Immolate": "제물",
+  "Impervious": "철벽",
+  "Juggernaut": "저거너트",
+  "Limit Break": "한계 돌파",
+  "Offering": "공물"
+};
+
 export function cardName(id: string): string {
-  return CARDS[id] ? id : id;
+  return CARD_NAMES_KO[id] ?? id;
 }
 
 export const POOL_CARD_IDS = Object.values(CARDS)

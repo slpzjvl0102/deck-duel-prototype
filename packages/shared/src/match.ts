@@ -1,5 +1,5 @@
 // 한 판의 진행 상태. 시간은 밖(서버)에서 now로 넣어 주므로 테스트에서 그대로 돌릴 수 있다.
-import { BASIC_CARDS, getCard } from './cards.ts';
+import { BASIC_CARDS, cardName, getCard } from './cards.ts';
 import { applyTurnStart, cloneCombat, EMPTY_PLAN, newCombat, settle, type SettleResult } from './combat.ts';
 import { generatePool, poolCounts, type PoolResult } from './pool.ts';
 import { hashSeed, Rng } from './rng.ts';
@@ -321,7 +321,7 @@ export class Match {
     for (const pid of [0, 1] as PID[]) {
       for (const uid of cancelled[pid]) {
         const defId = this.flows![pid].cards[uid]?.defId ?? sims[pid].flow.cards[uid]?.defId ?? '?';
-        res.events.unshift({ pid, src: defId, kind: 'cancel', text: `${defId} 사용 취소 (조건부 보상 무효)` });
+        res.events.unshift({ pid, src: defId, kind: 'cancel', text: `${cardName(defId)} 사용 취소 (조건부 보상 무효)` });
       }
     }
     this.flows = [sims[0].flow, sims[1].flow];

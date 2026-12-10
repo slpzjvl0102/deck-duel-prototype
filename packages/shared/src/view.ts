@@ -1,4 +1,4 @@
-import { getCard } from './cards.ts';
+import { cardName, getCard } from './cards.ts';
 import type { Match } from './match.ts';
 import type { CardView, MatchView } from './protocol.ts';
 import { canPlay, effectiveCost } from './turn.ts';
@@ -65,7 +65,7 @@ export function buildView(m: Match, pid: PID, now: number): MatchView {
       turnDone: me.turnDone,
       hand,
       drawCount: flow?.draw.length ?? 0,
-      drawPile: flow ? flow.draw.map((u) => cardView(flow, u)).sort((a, b) => a.id.localeCompare(b.id)) : [],
+      drawPile: flow ? flow.draw.map((u) => cardView(flow, u)).sort((a, b) => cardName(a.id).localeCompare(cardName(b.id), 'ko')) : [],
       discard: flow ? flow.discard.map((u) => cardView(flow, u)) : [],
       exhaust: flow ? flow.exhaust.map((u) => cardView(flow, u)) : [],
       energy: sim?.energy ?? 0,

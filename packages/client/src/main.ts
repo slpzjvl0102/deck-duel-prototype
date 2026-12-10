@@ -1,5 +1,5 @@
 import {
-  AUGMENTS, RULES, getCard, poolCounts,
+  AUGMENTS, RULES, cardName, getCard, poolCounts,
   type AugmentId, type CardView, type ClientMsg, type MatchView, type PID, type PublicSide, type ServerMsg, type SettleEvent,
 } from '@dd/shared';
 
@@ -227,9 +227,9 @@ function cardHtml(id: string, opts: { uid?: number; cost?: number | null; playab
   const free = cost === 0 && d.cost > 0;
   const cls = ['card', d.type, opts.playable === false ? 'disabled' : '', opts.playable ? 'playable' : '', opts.selected ? 'selected' : '', opts.extra ?? ''].join(' ');
   const text = d.text + (opts.bonus ? ` (현재 +${opts.bonus})` : '');
-  return `<div class="${cls}" ${opts.uid !== undefined ? `data-uid="${opts.uid}"` : ''} data-card="${esc(id)}" ${opts.action ? `data-action="${opts.action}"` : ''} title="${esc(id)}: ${esc(text)}">
+  return `<div class="${cls}" ${opts.uid !== undefined ? `data-uid="${opts.uid}"` : ''} data-card="${esc(id)}" ${opts.action ? `data-action="${opts.action}"` : ''} title="${esc(cardName(id))}: ${esc(text)}">
     ${costTxt !== '' ? `<div class="cost ${free ? 'free' : ''}">${costTxt}</div>` : ''}
-    <div class="name">${esc(id)}</div>
+    <div class="name">${esc(cardName(id))}</div>
     <div class="type">${TYPE_KO[d.type]}${d.ethereal ? ' · 휘발성' : ''}${d.innate ? ' · 선천성' : ''}</div>
     <div class="text">${esc(text)}</div>
     ${opts.count && opts.count > 1 ? `<div class="count">×${opts.count}</div>` : ''}
@@ -243,12 +243,12 @@ function fmtTime(ms: number) {
 
 function deckRows(list: string[], action?: string) {
   const counts = poolCounts(list);
-  const ids = [...counts.keys()].sort((a, b) => costKey(a) - costKey(b) || a.localeCompare(b));
+  const ids = [...counts.keys()].sort((a, b) => costKey(a) - costKey(b) || cardName(a).localeCompare(cardName(b), 'ko'));
   return ids
     .map((id) => {
       const d = getCard(id);
       return `<div class="deckRow ${d.type}" ${action ? `data-action="${action}" data-card="${esc(id)}"` : ''} title="${esc(d.text)}">
-        <span><span class="c">${d.cost === -1 ? 'X' : d.cost}</span>${esc(id)}</span><span>×${counts.get(id)}</span></div>`;
+        <span><span class="c">${d.cost === -1 ? 'X' : d.cost}</span>${esc(cardName(id))}</span><span>×${counts.get(id)}</span></div>`;
     })
     .join('');
 }
@@ -309,7 +309,7 @@ function renderPrep(v: MatchView) {
   const ids = [...counts.keys()]
     .filter((id) => filterType === 'all' || getCard(id).type === filterType)
     .filter((id) => filterCost === 'all' || String(Math.min(3, costKey(id) === 9 ? 3 : costKey(id))) === filterCost || (filterCost === 'X' && getCard(id).cost === -1))
-    .sort((a, b) => costKey(a) - costKey(b) || a.localeCompare(b));
+    .sort((a, b) => costKey(a) - costKey(b) || cardName(a).localeCompare(cardName(b), 'ko'));
   const grid = ids
     .map((id) => {
       const left = counts.get(id)! - (used.get(id) ?? 0);
@@ -355,12 +355,12 @@ function sideHtml(v: MatchView, pid: PID, isMe: boolean, displayScore: number) {
   if (s.vuln) st.push(`<span class="bad">취약 ${s.vuln}</span>`);
   if (s.weak) st.push(`<span class="bad">약화 ${s.weak}</span>`);
   if (s.block && v.phase !== 'settle') st.push(`<span class="good">방어 ${s.block}</span>`);
-  if (s.metallicize) st.push(`<span class="good">Metallicize ${s.metallicize}</span>`);
-  if (s.combust) st.push(`<span class="good">Combust ${s.combust}</span>`);
-  if (s.demonForm) st.push(`<span class="good">Demon Form ${s.demonForm}</span>`);
-  if (s.juggernaut) st.push(`<span class="good">Juggernaut ${s.juggernaut}</span>`);
-  if (s.rupture) st.push(`<span class="good">Rupture ${s.rupture}</span>`);
-  if (s.barricade) st.push(`<span class="good">Barricade</span>`);
+  if (s.metallicize) st.push(`<span class="good">금속화 ${s.metallicize}</span>`);
+  if (s.combust) st.push(`<span class="good">연소 ${s.combust}</span>`);
+  if (s.demonForm) st.push(`<span class="good">악마 형상 ${s.demonForm}</span>`);
+  if (s.juggernaut) st.push(`<span class="good">저거너트 ${s.juggernaut}</span>`);
+  if (s.rupture) st.push(`<span class="good">파열 ${s.rupture}</span>`);
+  if (s.barricade) st.push(`<span class="good">바리케이드</span>`);
   let forecast = '';
   if (v.phase === 'action' && v.me.preview) {
     const p = v.me.preview;
@@ -400,7 +400,7 @@ function renderBattle(v: MatchView) {
       <div><button class="mini" data-action="myDeck">내 덱</button> <button class="mini" data-action="mute">${muted ? '소리 켜기' : '소리 끄기'}</button></div></div>
     <div class="arena" id="arena">
       ${sideHtml(v, me, true, scores[me])}
-      ${v.phase === 'action' && v.me.played.length ? `<div class="played dim">이번 턴 사용: ${v.me.played.map(esc).join(', ')}</div>` : ''}
+      ${v.phase === 'action' && v.me.played.length ? `<div class="played dim">이번 턴 사용: ${v.me.played.map((id) => esc(cardName(id))).join(', ')}</div>` : ''}
       ${sideHtml(v, opp, false, scores[opp])}
       ${v.phase === 'settle' && anim ? renderLog(v) : ''}
     </div>
@@ -445,7 +445,7 @@ function renderLog(v: MatchView) {
     .slice(0, a.idx + 1)
     .map((e, i) => {
       const who = esc(v.nicks[e.pid]);
-      const txt = e.kind === 'play' ? `<b>${e.order! + 1}번째</b> ${who}: ${esc(e.src)} 사용` : e.kind === 'score' ? `${esc(v.nicks[e.target!])} 점수: ${esc(e.text)}` : `${who} ${e.src !== 'score' ? `[${esc(e.src)}]` : ''} ${esc(e.text)}`;
+      const txt = e.kind === 'play' ? `<b>${e.order! + 1}번째</b> ${who}: ${esc(cardName(e.src))} 사용` : e.kind === 'score' ? `${esc(v.nicks[e.target!])} 점수: ${esc(e.text)}` : `${who} ${e.src !== 'score' ? `[${esc(cardName(e.src))}]` : ''} ${esc(e.text)}`;
       return `<div class="p${e.pid === v.you ? 0 : 1} ${i === a.idx ? 'cur' : ''}">${txt}</div>`;
     })
     .join('');

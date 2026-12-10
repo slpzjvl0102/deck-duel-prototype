@@ -55,7 +55,7 @@ function gainBlock(c: Combat, pid: PID, amount: number, src: string, env: Resolv
   env.events.push({ pid, src, kind: 'block', target: pid, amount, text: `방어 +${amount}` });
   if (s.juggernaut > 0 && amount > 0) {
     t.incoming += s.juggernaut;
-    env.events.push({ pid, src: 'Juggernaut', kind: 'damage', target: other(pid), amount: s.juggernaut, text: `Juggernaut 피해 ${s.juggernaut}` });
+    env.events.push({ pid, src: 'Juggernaut', kind: 'damage', target: other(pid), amount: s.juggernaut, text: `저거너트 피해 ${s.juggernaut}` });
   }
 }
 
