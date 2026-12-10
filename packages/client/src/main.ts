@@ -29,6 +29,11 @@ interface Anim {
   events: SettleEvent[];
   idx: number;
   scores: [number, number];
+  /** 이번 턴 받은 피해·방어 누적 (결산 공식: 받은 피해 − 방어 = 상대 점수) */
+  incoming: [number, number];
+  block: [number, number];
+  /** 'score' 이벤트로 이번 턴 점수가 확정된 쪽 */
+  committed: [boolean, boolean];
   done: boolean;
   timer: number;
 }
@@ -130,7 +135,7 @@ function startAnim(v: MatchView) {
   const key = `${v.matchId}:${s.turn}`;
   if (anim?.key === key) return;
   const base = prevSides ?? v.sides;
-  anim = { key, events: s.events, idx: -1, scores: [base[0].score, base[1].score], done: false, timer: 0 };
+  anim = { key, events: s.events, idx: -1, scores: [base[0].score, base[1].score], incoming: [0, 0], block: [base[0].block, base[1].block], committed: [false, false], done: false, timer: 0 };
   stepAnim();
 }
 
@@ -151,9 +156,11 @@ function stepAnim() {
     delay = 520;
   } else if (e.kind === 'damage') {
     sfx((e.amount ?? 0) >= 15 ? 'damage' : 'hitSmall');
+    anim.incoming[e.target!] += e.amount ?? 0;
     floatAt(e.target!, `-${e.amount}`, '#ff8a80', 'slash_02');
   } else if (e.kind === 'block') {
     sfx('block');
+    anim.block[e.target!] += e.amount ?? 0;
     floatAt(e.target!, `+${e.amount}`, '#90cdf4', 'circle_05');
   } else if (e.kind === 'status' || e.kind === 'str' || e.kind === 'power' || e.kind === 'condOk') {
     sfx('status');
@@ -161,10 +168,12 @@ function stepAnim() {
   } else if (e.kind === 'hpLoss' || e.kind === 'score') {
     if ((e.amount ?? 0) > 0) {
       anim.scores[e.target!] += e.amount!;
+      if (e.kind === 'score') anim.committed[e.target!] = true;
       sfx('score');
       floatAt(e.target!, `+${e.amount}점`, '#ffd54a', 'star_06');
     }
     delay = e.kind === 'score' ? 900 : 500;
+    if (e.kind === 'score') anim.committed[e.target!] = true;
   }
   render();
   anim.timer = window.setTimeout(stepAnim, delay);
@@ -259,6 +268,8 @@ function render() {
   if (modal && view) html += renderModal(view);
   if (toastMsg) html += `<div class="toast">${esc(toastMsg)}</div>`;
   app.innerHTML = html + credits;
+  const lg = document.getElementById('log');
+  if (lg) lg.scrollTop = lg.scrollHeight; // 결산 기록은 항상 최신 줄이 보이게
   updateTimers();
 }
 
@@ -360,12 +371,22 @@ function sideHtml(v: MatchView, pid: PID, isMe: boolean, displayScore: number) {
   return `<div class="fighter ${isMe ? 'left' : 'right'} ${!isMe && v.phase === 'action' ? 'dropzone-target' : ''}" data-fighter="${pid}" ${!isMe ? 'data-action="oppDeck"' : ''}>
     <div class="forecast">${forecast}</div>
     <div class="scoreBox">${displayScore}<small>점수</small></div>
+    ${settleLine(v, pid)}
     <div class="statuses">${st.join('')}</div>
     <div class="sprite" style="background-image:url('/assets/chars/${sprite}_idle_anim_f${frame}.png')"></div>
     <div class="name">${esc(v.nicks[pid])}${isMe ? ' (나)' : ''}${v.priority === pid && v.phase !== 'prep' ? ' · <span title="같은 순번이면 먼저 계산">우선권</span>' : ''}</div>
     ${!isMe ? `<div class="dim small">${v.opp.deck ? '눌러서 상대 덱 보기' : '상대 덱 숨김 (덱 숨기기)'}${v.phase === 'action' ? (v.opp.turnDone ? ' · <b>행동 완료</b>' : ' · 행동 중') : ''}</div>` : ''}
     ${isMe && v.phase === 'action' && v.me.preview?.conditional.length ? `<div class="conditional">${v.me.preview.conditional.map(esc).join('<br>')}</div>` : ''}
   </div>`;
+}
+
+/** 결산 중: 이번 턴 점수가 쌓이는 과정 (상대가 받은 피해 − 상대 방어) */
+function settleLine(v: MatchView, pid: PID) {
+  if (v.phase !== 'settle' || !anim) return '';
+  const o = (pid === 0 ? 1 : 0) as PID;
+  const gain = Math.max(0, anim.incoming[o] - anim.block[o]);
+  const pending = anim.committed[pid] ? '' : `<div class="turnGain">+${gain} <span>이번 턴</span></div>`;
+  return `${pending}<div class="tally">받은 피해 ${anim.incoming[pid]} · 방어 ${anim.block[pid]}</div>`;
 }
 
 function renderBattle(v: MatchView) {
