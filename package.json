@@ -2,7 +2,9 @@
   "name": "deck-duel-prototype",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "npm run build -w @dd/client && npm run start -w @dd/server",
     "build": "npm run build -w @dd/client",
@@ -13,7 +15,10 @@
   },
   "devDependencies": {
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0",
-    "tsx": "^4.19.0"
+    "vitest": "^5.1.2",
+    "tsx": "^4.23.0"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }
